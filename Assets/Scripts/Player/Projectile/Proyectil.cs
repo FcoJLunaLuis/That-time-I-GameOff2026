@@ -1,0 +1,105 @@
+using System.Numerics;
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public class Proyectil : MonoBehaviour
+{
+    [Header("Tipo de proyectil")]
+    public ProjectileType type;
+
+    [Header("Parametros")]
+
+    [SerializeField] private float speed = 12f;
+    [SerializeField] private float lifetime = 4f;
+
+    [Header("Configuracion de Rebote/Degradacion")]
+    [SerializeField] private float deflectionAngle = 35f;
+    private Rigidbody2D rb;
+    private SpriteRenderer spriteRenderer;
+
+    void Awake()
+    {
+        //Se destruye automaticamente despues de X segundos si no choca
+        rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    void Start()
+    {
+        Destroy(gameObject, lifetime);
+    }
+
+    public void Launch(UnityEngine.Vector2 direction)
+    {
+        //Aplica velocidad lineal en la direccion dodne aputna el jugador
+        rb.linearVelocity = direction.normalized * speed;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.TryGetComponent<Enemy>(out Enemy enemy))
+        {
+            if(type >= enemy.enemyType)
+            {
+                //1. Aplicamos daño al enemigo
+                enemy.TakeDamage(type);
+
+                //2. Evaluamos si debe degradarse (Rojo -> Amarillo o Amarillo -> Gris)
+                if (type == ProjectileType.Red)
+                {
+                    DowngradeProjectile(ProjectileType.Yellow, Color.yellow);
+                }
+                else if (type == ProjectileType.Yellow)
+                {
+                    DowngradeProjectile(ProjectileType.Gray,Color.gray);
+                }
+                else
+                {
+                    //Si era grios, se destruye al impactar
+                    Destroy(gameObject);
+                }
+            }
+            else
+            {
+                // Si el proyectil es muy debil para este enemigo  rebota sin hacer daño o se destruye
+                Destroy(gameObject);
+                //enemy.TakeDamage(type);    
+            }
+        }
+    }
+
+    private void DowngradeProjectile(ProjectileType newType, Color newColor)
+    {
+        //cambiamos su tipo interno
+        type = newType;
+
+        //Cambiamos su color visual instantaneamente para que el jugador lo note
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = newColor;
+        }
+
+        //Desviar la trayectoria 35 grados
+        UnityEngine.Vector2 currentVelocity = rb.linearVelocity;
+
+        //Deciodimos aleatoriamente si desvia a la izquierda o la derecha (+35 o -35 grados)
+        float randonSign = Random.value > 0.5f ? 1f : -1f;
+        float angleInrad = (deflectionAngle * randonSign) * Mathf.Deg2Rad;
+
+        //Rotamos el vector de velocidad actual usando trgonometria basica
+        float cos = Mathf.Cos(angleInrad);
+        float sin = Mathf.Sin(angleInrad);
+
+        float newX = currentVelocity.x * cos - currentVelocity.y * sin;
+        float newY = currentVelocity.x * sin + currentVelocity.y * cos;
+
+        UnityEngine.Vector2 deflectedDirection = new UnityEngine.Vector2(newX, newY).normalized;
+
+        rb.linearVelocity = deflectedDirection * speed; 
+        float angle = Mathf.Atan2(deflectedDirection.y, deflectedDirection.x) * Mathf.Rad2Deg;
+        transform.rotation = UnityEngine.Quaternion.Euler(0, 0, angle);
+
+    }
+
+
+}
