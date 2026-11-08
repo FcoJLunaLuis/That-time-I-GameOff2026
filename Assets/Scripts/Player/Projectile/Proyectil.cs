@@ -14,6 +14,7 @@ public class Proyectil : MonoBehaviour
 
     [Header("Configuracion de Rebote/Degradacion")]
     [SerializeField] private float deflectionAngle = 35f;
+    [SerializeField] private float speedMultiplierOnHit = 0.6f; //1.0 es la velocidad normal, 0.6 reduce la velocidad en 40%
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
 
@@ -79,12 +80,14 @@ public class Proyectil : MonoBehaviour
             spriteRenderer.color = newColor;
         }
 
-        //Desviar la trayectoria 35 grados
+        // Reducimos la velocidad: Multiplicamos la velocidad acutal por nuestro facto de reduccion
+        speed *= speedMultiplierOnHit;
+
+        //Desviar la trayectoria 35 grados o lo modificado en el inspector
         UnityEngine.Vector2 currentVelocity = rb.linearVelocity;
 
-        //Deciodimos aleatoriamente si desvia a la izquierda o la derecha (+35 o -35 grados)
-        float randonSign = Random.value > 0.5f ? 1f : -1f;
-        float angleInrad = (deflectionAngle * randonSign) * Mathf.Deg2Rad;
+        //Desviamos en 35 grados el angulo del proyectil
+        float angleInrad = deflectionAngle * Mathf.Deg2Rad;
 
         //Rotamos el vector de velocidad actual usando trgonometria basica
         float cos = Mathf.Cos(angleInrad);
@@ -99,6 +102,16 @@ public class Proyectil : MonoBehaviour
         float angle = Mathf.Atan2(deflectedDirection.y, deflectedDirection.x) * Mathf.Rad2Deg;
         transform.rotation = UnityEngine.Quaternion.Euler(0, 0, angle);
 
+    }
+
+    public void Redirect(UnityEngine.Vector2 newDirection, float newSpeed)
+    {
+        speed = newSpeed; // Se puede quitar esta linea para mantener la velocidad actual si se prefiere, aunque en lo personal me gustaria que regresara a su velocidad anterior del rebote
+        rb.linearVelocity = newDirection.normalized * speed;
+
+        //Actualizar rotacion visual
+        float angle = Mathf.Atan2(newDirection.y, newDirection.x) * Mathf.Rad2Deg;
+        transform.rotation = UnityEngine.Quaternion.Euler(0,0,angle);
     }
 
 

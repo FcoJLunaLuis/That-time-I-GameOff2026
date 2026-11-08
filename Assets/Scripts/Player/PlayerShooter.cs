@@ -1,5 +1,6 @@
 using System;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,9 +14,17 @@ public class PlayerShooter : MonoBehaviour
 
     [Header("Punto de disparo")]
     [SerializeField] private Transform puntoDisparo;
+    [SerializeField] private float firePointDistance = 0.6f; //Que tan adelante del centro del personaje aparece el proyectil
+
     private Proyectil currentSelectedPrefab;
     private int currentIndex = 0;
     private const int totalTypes = 3;
+
+    private Proyectil proyectilActivo;
+
+    //Variable para recordar hacia dodne estaba apuntando el jugador
+    private UnityEngine.Vector2 lastAimDirection = UnityEngine.Vector2.right; //Por defecto aputna a la derecha
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,33 +35,60 @@ public class PlayerShooter : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        if (Keyboard.current.eKey.wasPressedThisFrame)//Intercambia entre los proyectiles moviendolos a la izquierda
         {
             currentIndex = (currentIndex + 1) % totalTypes; //Avanza y da la vuelta
             NextProjectile();
         }
-        if (Keyboard.current.qKey.wasPressedThisFrame)
+        if (Keyboard.current.qKey.wasPressedThisFrame)//Intercambia entre los proyectiles moviendolos a la derecha
         {
             currentIndex = (currentIndex -1 + totalTypes) % totalTypes; //Retrocede y da la vuetla si baj de 0, por que saben, estamos usando indexes
             NextProjectile();
         }
 
-        if (Keyboard.current.kKey.wasPressedThisFrame)
+        if (Keyboard.current.kKey.wasPressedThisFrame) //disprar el proyectil
         {
             Shoot();
         }
+        
+        if (Keyboard.current.shiftKey.wasPressedThisFrame)//Presionar shift para intercambiar
+        {
+            //Validad que exista el proycitl y que siga vivo en escena
+            if (proyectilActivo != null)
+            {
+                SwapPotitionsAndRedirect();
+            }
+        }
+
+        HandleAimInput();
+        
     }
 
     private void Shoot()
     {
         if (currentSelectedPrefab == null || puntoDisparo == null) return;
 
-        //Determina la direccion sgun hacia donde mira el personaje
-        Vector2 direction = transform.right; // Calcula la direccion basada en tu sprite
+        Proyectil prefabToSwap = grayPrefab;
 
-        //Instanciar proyectil
-        Proyectil  newProyectil = Instantiate(currentSelectedPrefab, puntoDisparo.position, Quaternion.identity);
+        //Determina la direccion sgun hacia donde mira el personaje
+        Vector2 direction = lastAimDirection; // Calcula la direccion dependiendo del ultimo lado al que se apunto
+
+        //1.- Calculamos el angulo en grados basado en el vector de direccion
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        //2.- Creamos la rotacion en  quaternion usando ese angulo en el eje Z
+        Quaternion projectileRotation = UnityEngine.Quaternion.Euler(0,0,angle);
+
+        //Instanciar proyectil pasando la posicion del punt ode disparo y al nueva rotacion
+        Proyectil  newProyectil = Instantiate(currentSelectedPrefab, puntoDisparo.position, projectileRotation);
         newProyectil.Launch(direction);
+
+        if (prefabToSwap != null)
+        {
+            //Si ya habia un proyectil activo lo dejamos pero para la mecanica de intercambio usaremos el ultimo proyectil disparado
+            proyectilActivo = newProyectil;
+        }
+        
     }
 
     private void NextProjectile()
@@ -69,11 +105,75 @@ public class PlayerShooter : MonoBehaviour
                 currentSelectedPrefab = redPrefab;
                 break;
         }
-        
-        /* if(currentSelectedPrefab.type == ProjectileType.Gray ) currentSelectedPrefab = yellowPrefab;
-        if(currentSelectedPrefab.type == ProjectileType.Yellow ) currentSelectedPrefab = redPrefab;
-        if(currentSelectedPrefab.type == ProjectileType.Red ) currentSelectedPrefab = grayPrefab; */
     }
 
+    private void SwapPotitionsAndRedirect()
+    {
+        UnityEngine.Vector3 playerPos = transform.position;
+        UnityEngine.Vector3 projectilePos = proyectilActivo.transform.position;
+
+        //1.- Intercambiar posiciones fisicas
+        transform.position = projectilePos;
+        proyectilActivo.transform.position = playerPos;
+
+        //2.- Determinar la direccion a la que apunta el jugador actualmetne (Soporta 4 u 8 direcciones)
+        UnityEngine.Vector2 playerAimDirection = lastAimDirection;
+        
+        //3.- Reorienta el proyectil para que sigua su camino segun hacia dodne mira el jugador
+        proyectilActivo.Redirect(playerAimDirection, 12f);//12f es la velocidad base del proyectil, o la que decidas
+    }
+
+    private void GetPlayerAimDirection()
+    {
+        //Aqui puedes evaluar hacia donde esta volteando tu personaje (Derecha, izquierda, arriba, abajo)
+        
+    }
+
+    private void HandleAimInput()
+    {
+        if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
+        {
+            lastAimDirection = UnityEngine.Vector2.up;
+            UpdateFirePointPotition(UnityEngine.Vector2.up);
+        }
+        else if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
+        {
+            lastAimDirection = UnityEngine.Vector2.down;
+            UpdateFirePointPotition(UnityEngine.Vector2.down);
+        }
+        else if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+        {
+            lastAimDirection = UnityEngine.Vector2.left;
+            UpdateFirePointPotition(UnityEngine.Vector2.left);
+        }
+        else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+        {
+            lastAimDirection = UnityEngine.Vector2.right;
+            UpdateFirePointPotition(UnityEngine.Vector2.right);
+        }
+    }
+
+    private void UpdateFirePointPotition(UnityEngine.Vector2 direction)
+    {
+        if(puntoDisparo == null) return;
+
+        //Multiplicamos la direccion por la distancia desea para colocar el firepointal frente arriba o abajo
+        puntoDisparo.localPosition = new UnityEngine.Vector3(direction.x * firePointDistance, direction.y * firePointDistance, 0f);
+    }
+
+    private void OnDrawGizmos()
+    {
+        //Aseguramos que solo se dibuje si el objeto esta seleccionado o  siempre en escena
+        Gizmos.color = Color.red;
+
+        //Si tenemos un firePoint dibujamos una esfera en el 
+        if (puntoDisparo != null)
+        {
+            Gizmos.DrawWireSphere(puntoDisparo.position, 0.2f);
+
+            //Dibujamos uan liena desde el personaje hasta el firepoint o ne la direccion de la mira
+            Gizmos.DrawLine(transform.position, puntoDisparo.position);
+        }
+    }
 
 }

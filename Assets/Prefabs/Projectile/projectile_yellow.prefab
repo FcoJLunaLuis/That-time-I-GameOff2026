@@ -137,6 +137,8 @@ MonoBehaviour:
   type: 1
   speed: 12
   lifetime: 4
+  deflectionAngle: 35
+  speedMultiplierOnHit: 0.4
 --- !u!61 &8862217546015762822
 BoxCollider2D:
   m_ObjectHideFlags: 0
