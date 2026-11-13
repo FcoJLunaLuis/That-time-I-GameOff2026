@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3097376927649184047}
   - component: {fileID: 2642986931092787197}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 631380532314594647}
   - component: {fileID: 2425018009521801831}
   - component: {fileID: -3003092746131566598}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy_red
   m_TagString: Untagged
   m_Icon: {fileID: 0}

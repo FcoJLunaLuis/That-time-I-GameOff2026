@@ -1,6 +1,7 @@
 using System;
 using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
+using UnityEditor.MPE;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -56,7 +57,18 @@ public class PlayerShooter : MonoBehaviour
             //Validad que exista el proycitl y que siga vivo en escena
             if (proyectilActivo != null)
             {
-                SwapPotitionsAndRedirect();
+                //Aqui deberemos corroborar que tipo de accion se desea hacer, si intercambiar y cargar o solo intercambiar
+                bool isHoldingAttack = Keyboard.current.jKey.isPressed;
+                if (isHoldingAttack)
+                {
+                    //Si esta presionando J al hacer swap con el proyectil entonces cargara el arma con el proyectil
+                    SwapPotitionsAndCharge();
+                }
+                else
+                {
+                    //Si presiona el shift para intercambiar sin mantener presionado el ataque entonces el proyectil sigue vivo
+                    SwapPotitionsAndRedirect();   
+                }
             }
         }
 
@@ -123,10 +135,29 @@ public class PlayerShooter : MonoBehaviour
         proyectilActivo.Redirect(playerAimDirection, 12f);//12f es la velocidad base del proyectil, o la que decidas
     }
 
-    private void GetPlayerAimDirection()
+    private void SwapPotitionsAndCharge()
     {
-        //Aqui puedes evaluar hacia donde esta volteando tu personaje (Derecha, izquierda, arriba, abajo)
-        
+        if(proyectilActivo == null) return;
+
+        //Guardamos posiciones
+        Vector3 playerPos = transform.position;
+        Vector3 projectilePos = proyectilActivo.transform.position;
+
+        //Intercambiamos posiciones fisicas
+        transform.position = projectilePos;
+
+        //Cargamos la energia del proyectil en la espada O jugador
+        ProjectileType projectileType = proyectilActivo.type;
+
+        PlayerMelee meleeComponent = GetComponent<PlayerMelee>();
+        if (meleeComponent != null)
+        {
+            meleeComponent.ChargeWeapon(projectileType);
+        }
+
+        //Destruimos el proyectil ya que fue consuimido al hacer swap
+        Destroy(proyectilActivo.gameObject);
+        proyectilActivo = null;
     }
 
     private void HandleAimInput()
