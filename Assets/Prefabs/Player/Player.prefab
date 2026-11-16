@@ -169,7 +169,8 @@ GameObject:
   - component: {fileID: 99696026727010909}
   - component: {fileID: 8845098729776253175}
   - component: {fileID: 7752599930126712196}
-  m_Layer: 0
+  - component: {fileID: 4769344555498621409}
+  m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -380,3 +381,17 @@ MonoBehaviour:
   normalColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   chargeYellow: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   chargeRed: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &4769344555498621409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135968521369173345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961b3ecc439873442ab738a995a97b76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealt
+  maxHealth: 100
+  healtBarFill: {fileID: 0}
