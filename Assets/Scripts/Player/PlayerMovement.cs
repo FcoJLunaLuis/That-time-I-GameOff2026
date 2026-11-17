@@ -1,7 +1,9 @@
 using System;
+using NUnit.Framework;
 using Unity.Hierarchy.Editor;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
@@ -9,6 +11,19 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Configuracion de movimiento")]
     [SerializeField] private float moveSpeed =8f;
+
+    [Header("Configuracion de Salto")]
+    [SerializeField] private float jumpForce = 12f;
+    [SerializeField] private float maxJumpHeigth = 3.5f; // Limite exacto de altura en unidades de Unity
+    [SerializeField] private Transform groundCheck; //Objeto bacio en los pies del jugador 
+    [SerializeField] private float groundCheckRadius = 0.2f;
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private float fallMultiplier = 2.5f;
+    [SerializeField] private float cortarJumpHeight = 0.5f;
+
+    private bool isGrounded;
+    private bool isJumping;
+    private float jumpStartY;
 
     private Rigidbody2D rb;
     private PlayerControls controls;
@@ -39,10 +54,56 @@ public class PlayerMovement : MonoBehaviour
     {
         //Leemos el valor del vector2 directamente desde el input System
         moveinput = controls.Gameplay.Move.ReadValue<Vector2>();
+        HandleJump();
     }
 
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(moveinput.x * moveSpeed, rb.linearVelocity.y);
+    }
+
+    private void HandleJump()
+    {
+        //Revisar si tocamos el suelo
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius,groundLayer);
+
+        //Si tocamos el suelo y ya ibamos cayendo, resetamos el estado de salto
+        if (isGrounded && rb.linearVelocity.y <= 0.1f)
+        {
+            isJumping = false;
+        }
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+        {
+            isJumping = true;
+            jumpStartY = transform.position.y; //Guardamos la altura desde donde despego
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        }
+
+        //Limite de altura (Techo invisible)
+        if (isJumping && rb.linearVelocity.y > 0)
+        {
+            float currentJumpHeight = transform.position.y - jumpStartY;
+
+            if (currentJumpHeight >= maxJumpHeigth)
+            {
+                //Cortamos  el impulso verticual al llegar al limite
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, cortarJumpHeight);
+                isJumping = false;
+            }
+        }
+
+        //Gravedad extra al caer para quitar esa sensacion "Flotante"
+
+        if (rb.linearVelocity.y < 0)
+        {
+            rb.linearVelocity += Vector2.up * Physics2D.gravity.y * (fallMultiplier -1 ) * Time.deltaTime;
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(groundCheck.position,groundCheckRadius);
     }
 }
