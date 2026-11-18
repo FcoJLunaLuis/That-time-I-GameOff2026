@@ -31,27 +31,29 @@ public class PlayerShooter : MonoBehaviour
     {
         //Proyectil por defecto
         currentSelectedPrefab = grayPrefab;
+        
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Keyboard.current.eKey.wasPressedThisFrame)//Intercambia entre los proyectiles moviendolos a la izquierda
-        {
-            currentIndex = (currentIndex + 1) % totalTypes; //Avanza y da la vuelta
-            NextProjectile();
-        }
-        if (Keyboard.current.qKey.wasPressedThisFrame)//Intercambia entre los proyectiles moviendolos a la derecha
-        {
-            currentIndex = (currentIndex -1 + totalTypes) % totalTypes; //Retrocede y da la vuetla si baj de 0, por que saben, estamos usando indexes
-            NextProjectile();
-        }
+        HandleProjectileSelection();
 
-        if (Keyboard.current.kKey.wasPressedThisFrame) //disprar el proyectil
-        {
-            Shoot();
-        }
+        HandleShoot();
         
+        HandleSwapOnProjectile();
+
+        HandleAimInput();
+        
+    }
+
+    private void HandleSwapOnProjectile()
+    {
+        if (GameManager.Instance != null && !GameManager.Instance.playerData.hasShiftAbility)
+        {
+            return;
+        }
         if (Keyboard.current.shiftKey.wasPressedThisFrame)//Presionar shift para intercambiar
         {
             //Validad que exista el proycitl y que siga vivo en escena
@@ -71,9 +73,34 @@ public class PlayerShooter : MonoBehaviour
                 }
             }
         }
+    }
 
-        HandleAimInput();
-        
+    private void HandleProjectileSelection()
+    {
+        if (Keyboard.current.eKey.wasPressedThisFrame)//Intercambia entre los proyectiles moviendolos a la izquierda
+        {
+            currentIndex = (currentIndex + 1) % totalTypes; //Avanza y da la vuelta
+            NextProjectile();
+        }
+        if (Keyboard.current.qKey.wasPressedThisFrame)//Intercambia entre los proyectiles moviendolos a la derecha
+        {
+            currentIndex = (currentIndex -1 + totalTypes) % totalTypes; //Retrocede y da la vuetla si baj de 0, por que saben, estamos usando indexes
+            NextProjectile();
+        }
+    }
+
+    private void HandleShoot()
+    {
+        //Comprobamos si tiene desbloqueado el proyectil gris, sino lo tiene, simplemente no dispara
+        if (GameManager.Instance != null && !GameManager.Instance.playerData.hasGrayProjectile)
+        {
+            return;
+        }
+        //Como esta blqueado el proyectil entra y pasa directo al return, por lo que no sigue al siguiente if
+        if (Keyboard.current.kKey.wasPressedThisFrame) //disprar el proyectil
+        {
+            Shoot();
+        }
     }
 
     private void Shoot()
@@ -105,6 +132,23 @@ public class PlayerShooter : MonoBehaviour
 
     private void NextProjectile()
     {
+        //Obtenemos los datos del GameManager de forma segura
+
+        GameData data = GameManager.Instance != null ? GameManager.Instance.playerData : null;
+
+        //Si por alguna razon el GameManager no existe aun, por seguridad dejamos al menos el gris
+        if (data != null)
+        {
+            //Bucle de seguridad, si el indice acutal apunta a un proyectil bloqueado avanzamos o retrocedemos hasta encontrar uno desbloqueado
+            int safeCounter = 0; //Evita bucles inifinitos por si acaso
+            while (!IsProjectileUnlocked(currentIndex, data) && safeCounter < totalTypes)
+            {
+                // Si esta bloqueado, avanzamos al siguietne indice automaticamente
+                currentIndex = (currentIndex + 1) % totalTypes;
+                safeCounter++;
+            }
+        }
+
         switch (currentIndex)
         {
             case 0:
@@ -116,6 +160,17 @@ public class PlayerShooter : MonoBehaviour
             case 2:
                 currentSelectedPrefab = redPrefab;
                 break;
+        }
+    }
+
+    private bool IsProjectileUnlocked(int index, GameData data)
+    {
+        switch (index)
+        {
+            case 0: return data.hasGrayProjectile;
+            case 1: return data.hasYellowProjectile;
+            case 2: return data.hasRedProjectile;
+            default: return false;
         }
     }
 

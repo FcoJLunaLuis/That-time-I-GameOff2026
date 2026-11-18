@@ -374,12 +374,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 6
   jumpForce: 8
+  maxJumpHeigth: 3.5
   groundCheck: {fileID: 2637320180906565723}
   groundCheckRadius: 0.2
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
   fallMultiplier: 3
+  cortarJumpHeight: 0.5
 --- !u!114 &8845098729776253175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -416,7 +418,7 @@ MonoBehaviour:
     m_Bits: 64
   hasChargeWeapon: 0
   currentWeapongCharge: 0
-  playerSpriteRenderer: {fileID: 0}
+  playerSpriteRenderer: {fileID: 1797189404185918643}
   normalColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   chargeYellow: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   chargeRed: {r: 1, g: 0, b: 0, a: 1}

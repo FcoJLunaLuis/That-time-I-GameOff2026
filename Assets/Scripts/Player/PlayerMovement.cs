@@ -64,6 +64,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleJump()
     {
+
+        if (GameManager.Instance != null && !GameManager.Instance.playerData.hasJumpAbility)
+        {
+            return;
+        }
+
         //Revisar si tocamos el suelo
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius,groundLayer);
 

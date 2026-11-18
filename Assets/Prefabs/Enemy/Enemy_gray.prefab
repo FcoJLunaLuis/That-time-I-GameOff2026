@@ -79,7 +79,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   m_Color: {r: 0.49019608, g: 0.49019608, b: 0.49019608, a: 1}
@@ -157,10 +157,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4785915935268931269}
   - {fileID: 5374793821422397872}
   - {fileID: 7302199242327705933}
   - {fileID: 2686757590676291530}
+  - {fileID: 4785915935268931269}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &9042346996901943817
@@ -350,7 +350,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
-  bodySprite: {fileID: 5203032796711735551}
+  bodySprite: {fileID: 9042346996901943817}
   telegraphColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &8683098309260373359
 GameObject:

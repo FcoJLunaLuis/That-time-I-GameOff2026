@@ -27,6 +27,10 @@ public class PlayerMelee : MonoBehaviour
 
     private void HandleMeleeInput()
     {
+        if (GameManager.Instance != null && !GameManager.Instance.playerData.hasMeleeAttack)
+        {
+            return;
+        }
         //Usaremos la tecla J
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
