@@ -1,0 +1,7 @@
+{
+  "entries": [
+    { "key": "UI_VICTORY", "en": "LEVEL COMPLETE", "es": "NIVEL COMPLETADO" },
+    { "key": "UI_CONTINUE", "en": "CONTINUE", "es": "CONTINUAR" },
+    { "key": "UI_MAIN_MENU", "en": "MAIN MENU", "es": "MENÚ PRINCIPAL" }
+  ]
+}
