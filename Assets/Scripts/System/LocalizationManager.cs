@@ -55,6 +55,7 @@ public class LocalizationManager : MonoBehaviour
                 lookup.Add(entry.key, entry);
             }
         }
+        Debug.Log("Load completed");
     }
 
     public string GetText(string key)

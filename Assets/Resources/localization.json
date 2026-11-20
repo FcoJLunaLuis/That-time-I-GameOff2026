@@ -1,7 +1,14 @@
 {
   "entries": [
-    { "key": "UI_VICTORY", "en": "LEVEL COMPLETE", "es": "NIVEL COMPLETADO" },
+    { "key": "UI_VICTORY", "en": "LEVEL COMPLETE", "es": "¡NIVEL COMPLETADO!" },
     { "key": "UI_CONTINUE", "en": "CONTINUE", "es": "CONTINUAR" },
-    { "key": "UI_MAIN_MENU", "en": "MAIN MENU", "es": "MENÚ PRINCIPAL" }
+    { "key": "UI_MAIN_MENU", "en": "MAIN MENU", "es": "MENÚ PRINCIPAL" },
+    { "key": "UI_Text_Test", "en": "Text Test", "es": "Texto de prueba"},
+    { "key": "UI_DEATH_TITTLE", "en":"You has faile", "es":"Has fallado"},
+    { "key": "UI_DEATH_MESSAGE","en":"You has try your best","es":"Hiciste lo mejor que pudiste"},
+    { "key": "UI_RETRY_LEVEL","en":"Retry","es":"Rintetarlo"},
+    { "key": "UI_PAUSE_MENU","en": "Pause", "es":"Pausa"},
+    { "key": "UI_UNPAUSE_BTN","en":"Resume","es":"Continuar"},
+    { "key": "UI_RESTART_LEVEL","en":"Restart Level","es":"Reiniciar"}
   ]
 }

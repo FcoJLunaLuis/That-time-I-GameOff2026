@@ -1,4 +1,5 @@
 using System;
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -6,9 +7,12 @@ using UnityEngine.UI;
 public class PlayerHealt : MonoBehaviour
 {
 
+    public event Action OnPlayerDied;
+
     [Header("Configuracion de vida")]
-    [SerializeField] private int maxHealth = 100;
-    private int currentHealt;
+    [SerializeField, Min(1)] private int maxHealth = 100;
+    [SerializeField] private int currentHealt;
+    [SerializeField] private bool isDead; //Este bool nos servira para evitar que el player ejecute codigo dos veces si es que lo golpean y cae al vacio o si lo golpean, muere y lo vuelven a golpear
 
     [Header("Referencias HUD")]
     [SerializeField] private Image healtBarFill;
@@ -17,27 +21,49 @@ public class PlayerHealt : MonoBehaviour
     void Start()
     {
         currentHealt = maxHealth;
+        isDead = false;
         UpdateHealthUI();
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current.mKey.wasPressedThisFrame)
+        {
+            Kill();
+        }
     }
 
     // Update is called once per frame
     public void TakeDamage(int damageAmount)
     {
-        currentHealt -= damageAmount;
-        currentHealt = Mathf.Clamp(currentHealt, 0, maxHealth); //Evita que baje de 0
+        if (isDead || damageAmount <= 0) return;
+
+        currentHealt = Mathf.Clamp(currentHealt - damageAmount, 0, maxHealth); //Evita que baje de 0
 
         UpdateHealthUI();
+
         if (currentHealt <= 0)
         {
             Die();
         }
     }
 
+    public void Kill()
+    {
+        if(isDead) return;
+
+        currentHealt = 0;
+        UpdateHealthUI();
+        Die();
+    }
+
     //Metodo para curar al personaje
     public void Heal(int healAmount)
     {
-        currentHealt += healAmount;
-        currentHealt = Mathf.Clamp(currentHealt,0,maxHealth);
+        if(isDead || healAmount <= 0) return;
+
+        currentHealt = Mathf.Clamp(currentHealt + healAmount,0,maxHealth);
+
         UpdateHealthUI();
     }
 
@@ -52,6 +78,9 @@ public class PlayerHealt : MonoBehaviour
 
     private void Die()
     {
+        if(isDead) return;
+        isDead = true;
         Debug.Log("El jugador ha morido");
+        OnPlayerDied?.Invoke();
     }
 }

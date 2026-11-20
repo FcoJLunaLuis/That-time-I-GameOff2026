@@ -6,6 +6,11 @@ public class LevelGoal : MonoBehaviour
     [SerializeField] private GameObject victoryCanvas; // EL panel o canvas de victoria que aparecera
     private bool levelCompleted = false;
 
+    private void Start()
+    {
+        LocalizationManager.Instance?.SetLanguage("en");
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         //Verificamos si el que choco con la meta es el jugador
@@ -36,5 +41,12 @@ public class LevelGoal : MonoBehaviour
 
         //3. Pausamos el timepo del juego para congelar al accion
         Time.timeScale =0f;
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Vector3 cubeSize = new Vector3(1f,2f,0f);
+        Gizmos.DrawWireCube(gameObject.transform.position,cubeSize);
     }
 }

@@ -12,7 +12,7 @@ public class LocalizedText : MonoBehaviour
         label = GetComponent<TMP_Text>();
     }
 
-    private void Onable()
+    private void OnEnable()
     {
         RefreshText();        
     }

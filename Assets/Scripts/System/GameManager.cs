@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -6,6 +7,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance {get; private set;}
 
     public GameData playerData;
+    
 
     private void Awake()
     {
@@ -19,6 +21,11 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject); //Evita duplicados si regresas al menu principal
         }
+    }
+
+    private void Start()
+    {
+        LocalizationManager.Instance?.SetLanguage("en");
     }
 
     public void LoadGameData()
