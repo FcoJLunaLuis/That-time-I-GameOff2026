@@ -211,6 +211,7 @@ GameObject:
   - component: {fileID: 6288770700323867455}
   - component: {fileID: 1344533294209982973}
   - component: {fileID: 2895683331309356844}
+  - component: {fileID: 8017484899602409158}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -337,6 +338,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8017484899602409158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2357660869764180200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5a1e2f7b52565a4ea6c6a90369549ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: UI_MAIN_MENU
 --- !u!1 &2611670130720587568
 GameObject:
   m_ObjectHideFlags: 0
@@ -350,7 +364,7 @@ GameObject:
   - component: {fileID: 8173191167727452039}
   - component: {fileID: 2304007672474448397}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: lbl_Pause
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -844,6 +858,7 @@ GameObject:
   - component: {fileID: 4959759130788090290}
   - component: {fileID: 6429898444791990042}
   - component: {fileID: 7478364499195376617}
+  - component: {fileID: 6424815028729089351}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -970,6 +985,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6424815028729089351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5673305765662279354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5a1e2f7b52565a4ea6c6a90369549ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: UI_RESTART_LEVEL
 --- !u!1 &6490937104022763307
 GameObject:
   m_ObjectHideFlags: 0
@@ -981,6 +1009,7 @@ GameObject:
   - component: {fileID: 8547947129968823840}
   - component: {fileID: 5329539140639125798}
   - component: {fileID: 812181907868221922}
+  - component: {fileID: 6526817541529705920}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1107,3 +1136,16 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6526817541529705920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6490937104022763307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5a1e2f7b52565a4ea6c6a90369549ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: UI_UNPAUSE_BTN

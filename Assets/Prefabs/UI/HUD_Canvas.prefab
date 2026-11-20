@@ -116,6 +116,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileUI
   projectileDisplayImage: {fileID: 1485576834972221874}
+  hudContainerToggle: {fileID: 1037222942232882063}
   grayColor: {r: 0.58431375, g: 0.58431375, b: 0.58431375, a: 1}
   yellowColor: {r: 0.9529412, g: 1, b: 0, a: 1}
   redColor: {r: 1, g: 0, b: 0, a: 1}

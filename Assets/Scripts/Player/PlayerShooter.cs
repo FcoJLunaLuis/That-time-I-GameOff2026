@@ -1,7 +1,3 @@
-using System;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
-using UnityEditor.MPE;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,9 +13,14 @@ public class PlayerShooter : MonoBehaviour
     [SerializeField] private Transform puntoDisparo;
     [SerializeField] private float firePointDistance = 0.6f; //Que tan adelante del centro del personaje aparece el proyectil
 
+    [Header("Conexion con HUD")]
+    [SerializeField] private GameObject projectileHUD;
+
     private Proyectil currentSelectedPrefab;
     private int currentIndex = 0;
     private const int totalTypes = 3;
+
+    private int totalTypesUnloked = 0;
 
     private Proyectil proyectilActivo;
 
@@ -31,8 +32,6 @@ public class PlayerShooter : MonoBehaviour
     {
         //Proyectil por defecto
         currentSelectedPrefab = grayPrefab;
-        
-        
     }
 
     // Update is called once per frame
@@ -48,12 +47,28 @@ public class PlayerShooter : MonoBehaviour
         
     }
 
+    private void UpdateTotalTypes()
+    {
+        if (GameManager.Instance.playerData.hasRedProjectile)
+        {
+            totalTypesUnloked = 3;
+        }
+        else if (GameManager.Instance.playerData.hasYellowProjectile)
+        {
+            totalTypesUnloked = 2;
+        }else if (GameManager.Instance.playerData.hasGrayProjectile)
+        {
+            totalTypesUnloked = 1;
+        }
+    }
+
     private void HandleSwapOnProjectile()
     {
         if (GameManager.Instance != null && !GameManager.Instance.playerData.hasShiftAbility)
         {
             return;
         }
+
         if (Keyboard.current.shiftKey.wasPressedThisFrame)//Presionar shift para intercambiar
         {
             //Validad que exista el proycitl y que siga vivo en escena
@@ -77,14 +92,20 @@ public class PlayerShooter : MonoBehaviour
 
     private void HandleProjectileSelection()
     {
+
+        ProjectileUI projectileUI = projectileHUD.GetComponent<ProjectileUI>();
+        UpdateTotalTypes();
+
         if (Keyboard.current.eKey.wasPressedThisFrame)//Intercambia entre los proyectiles moviendolos a la izquierda
-        {
-            currentIndex = (currentIndex + 1) % totalTypes; //Avanza y da la vuelta
+        {   
+            currentIndex = (currentIndex + 1) % totalTypesUnloked; //Avanza y da la vuelta
+            projectileUI.SetSelectedProjectile(currentIndex);
             NextProjectile();
         }
         if (Keyboard.current.qKey.wasPressedThisFrame)//Intercambia entre los proyectiles moviendolos a la derecha
         {
-            currentIndex = (currentIndex -1 + totalTypes) % totalTypes; //Retrocede y da la vuetla si baj de 0, por que saben, estamos usando indexes
+            currentIndex = (currentIndex -1 + totalTypesUnloked) % totalTypesUnloked; //Retrocede y da la vuetla si baj de 0, por que saben, estamos usando indexes
+            projectileUI.SetSelectedProjectile(currentIndex);
             NextProjectile();
         }
     }
