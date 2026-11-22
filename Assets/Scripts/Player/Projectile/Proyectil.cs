@@ -10,7 +10,7 @@ public class Proyectil : MonoBehaviour
     [Header("Parametros")]
 
     [SerializeField] private float speed = 12f;
-    [SerializeField] private float lifetime = 4f;
+    [SerializeField] private float lifetime = 0.1f;
 
     [Header("Configuracion de Rebote/Degradacion")]
     [SerializeField] private float deflectionAngle = 35f;

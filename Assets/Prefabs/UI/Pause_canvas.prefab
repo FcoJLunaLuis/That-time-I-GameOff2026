@@ -635,6 +635,7 @@ GameObject:
   - component: {fileID: 2869323625872512667}
   - component: {fileID: 4996465147057553488}
   - component: {fileID: 436976567850863880}
+  - component: {fileID: 6720770277564090507}
   m_Layer: 5
   m_Name: Pause_canvas
   m_TagString: Untagged
@@ -726,6 +727,27 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &6720770277564090507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3916141495572265848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1c95100c474b6a48a92e0bd6932b3bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseController
+  pausePanel: {fileID: 1186750904206989181}
+  playerHealt: {fileID: 0}
+  playerComponentsToDisplay:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  victoryPanel: {fileID: 0}
+  mainMenuSceneName: 
 --- !u!1 &3966539240940303812
 GameObject:
   m_ObjectHideFlags: 0

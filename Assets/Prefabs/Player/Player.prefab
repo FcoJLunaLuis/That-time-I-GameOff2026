@@ -201,6 +201,7 @@ GameObject:
   - component: {fileID: 8845098729776253175}
   - component: {fileID: 7752599930126712196}
   - component: {fileID: 4769344555498621409}
+  - component: {fileID: 7464816355879341540}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -373,15 +374,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 6
-  jumpForce: 8
-  maxJumpHeigth: 3.5
+  jumpForce: 10
+  maxJumpHeigth: 3
   groundCheck: {fileID: 2637320180906565723}
   groundCheckRadius: 0.2
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
   fallMultiplier: 3
-  cortarJumpHeight: 0.5
+  cortarJumpHeight: 1.8
 --- !u!114 &8845098729776253175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -399,6 +400,7 @@ MonoBehaviour:
   redPrefab: {fileID: 8654600082850192422, guid: ebfdfc1ee56cb8e4aaac921998ff7ef5, type: 3}
   puntoDisparo: {fileID: 4589780096856842284}
   firePointDistance: 0.6
+  projectileHUD: {fileID: 0}
 --- !u!114 &7752599930126712196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -435,4 +437,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealt
   maxHealth: 100
+  currentHealt: 0
+  isDead: 0
   healtBarFill: {fileID: 0}
+--- !u!114 &7464816355879341540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135968521369173345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95691357d419fdc4b82b35639d1e5a69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathLock
+  playerHealt: {fileID: 0}
+  componentsToDisable:
+  - {fileID: 99696026727010909}
+  - {fileID: 8845098729776253175}
+  - {fileID: 7752599930126712196}
+  - {fileID: 4769344555498621409}
+  rb: {fileID: 5769393048720162533}
+  zeroVelocityOnDeath: 1

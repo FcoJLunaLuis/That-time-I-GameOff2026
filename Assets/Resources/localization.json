@@ -9,6 +9,7 @@
     { "key": "UI_RETRY_LEVEL","en":"Retry","es":"Rintetarlo"},
     { "key": "UI_PAUSE_MENU","en": "Pause", "es":"Pausa"},
     { "key": "UI_UNPAUSE_BTN","en":"Resume","es":"Continuar"},
-    { "key": "UI_RESTART_LEVEL","en":"Restart Level","es":"Reiniciar"}
+    { "key": "UI_RESTART_LEVEL","en":"Restart Level","es":"Reiniciar"},
+    {"key":"TITLE_SCREEN_DEMOMENTO","en":"Shifting sides","es":"Cambiando Lugares"}
   ]
 }

@@ -118,7 +118,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
@@ -136,7 +136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Proyectil
   type: 2
   speed: 12
-  lifetime: 4
+  lifetime: 1
   deflectionAngle: 35
   speedMultiplierOnHit: 0.4
 --- !u!61 &-4400689656010938472
