@@ -12,6 +12,8 @@ public class PlayerShooter : MonoBehaviour
     [Header("Punto de disparo")]
     [SerializeField] private Transform puntoDisparo;
     [SerializeField] private float firePointDistance = 0.6f; //Que tan adelante del centro del personaje aparece el proyectil
+    [SerializeField] private float fireCD = 1f;
+
 
     [Header("Conexion con HUD")]
     [SerializeField] private GameObject projectileHUD;
@@ -25,8 +27,10 @@ public class PlayerShooter : MonoBehaviour
     private Proyectil proyectilActivo;
 
     //Variable para recordar hacia dodne estaba apuntando el jugador
-    private UnityEngine.Vector2 lastAimDirection = UnityEngine.Vector2.right; //Por defecto aputna a la derecha
+    private Vector2 lastAimDirection = Vector2.right; //Por defecto aputna a la derecha
+    private float nextFireTime = 0f;
 
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -118,8 +122,9 @@ public class PlayerShooter : MonoBehaviour
             return;
         }
         //Como esta blqueado el proyectil entra y pasa directo al return, por lo que no sigue al siguiente if
-        if (Keyboard.current.kKey.wasPressedThisFrame) //disprar el proyectil
+        if (Keyboard.current.kKey.wasPressedThisFrame && Time.time >= nextFireTime) //disprar el proyectil
         {
+            nextFireTime = Time.time + fireCD;
             Shoot();
         }
     }
@@ -137,7 +142,7 @@ public class PlayerShooter : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
         //2.- Creamos la rotacion en  quaternion usando ese angulo en el eje Z
-        Quaternion projectileRotation = UnityEngine.Quaternion.Euler(0,0,angle);
+        Quaternion projectileRotation = Quaternion.Euler(0,0,angle);
 
         //Instanciar proyectil pasando la posicion del punt ode disparo y al nueva rotacion
         Proyectil  newProyectil = Instantiate(currentSelectedPrefab, puntoDisparo.position, projectileRotation);
@@ -197,15 +202,15 @@ public class PlayerShooter : MonoBehaviour
 
     private void SwapPotitionsAndRedirect()
     {
-        UnityEngine.Vector3 playerPos = transform.position;
-        UnityEngine.Vector3 projectilePos = proyectilActivo.transform.position;
+        Vector3 playerPos = transform.position;
+        Vector3 projectilePos = proyectilActivo.transform.position;
 
         //1.- Intercambiar posiciones fisicas
         transform.position = projectilePos;
         proyectilActivo.transform.position = playerPos;
 
         //2.- Determinar la direccion a la que apunta el jugador actualmetne (Soporta 4 u 8 direcciones)
-        UnityEngine.Vector2 playerAimDirection = lastAimDirection;
+        Vector2 playerAimDirection = lastAimDirection;
         
         //3.- Reorienta el proyectil para que sigua su camino segun hacia dodne mira el jugador
         proyectilActivo.Redirect(playerAimDirection, 12f);//12f es la velocidad base del proyectil, o la que decidas
@@ -240,32 +245,32 @@ public class PlayerShooter : MonoBehaviour
     {
         if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed)
         {
-            lastAimDirection = UnityEngine.Vector2.up;
-            UpdateFirePointPotition(UnityEngine.Vector2.up);
+            lastAimDirection = Vector2.up;
+            UpdateFirePointPotition(Vector2.up);
         }
         else if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed)
         {
-            lastAimDirection = UnityEngine.Vector2.down;
-            UpdateFirePointPotition(UnityEngine.Vector2.down);
+            lastAimDirection = Vector2.down;
+            UpdateFirePointPotition(Vector2.down);
         }
         else if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
         {
-            lastAimDirection = UnityEngine.Vector2.left;
-            UpdateFirePointPotition(UnityEngine.Vector2.left);
+            lastAimDirection = Vector2.left;
+            UpdateFirePointPotition(Vector2.left);
         }
         else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
         {
-            lastAimDirection = UnityEngine.Vector2.right;
-            UpdateFirePointPotition(UnityEngine.Vector2.right);
+            lastAimDirection = Vector2.right;
+            UpdateFirePointPotition(Vector2.right);
         }
     }
 
-    private void UpdateFirePointPotition(UnityEngine.Vector2 direction)
+    private void UpdateFirePointPotition(Vector2 direction)
     {
         if(puntoDisparo == null) return;
 
         //Multiplicamos la direccion por la distancia desea para colocar el firepointal frente arriba o abajo
-        puntoDisparo.localPosition = new UnityEngine.Vector3(direction.x * firePointDistance, direction.y * firePointDistance, 0f);
+        puntoDisparo.localPosition = new Vector3(direction.x * firePointDistance, direction.y * firePointDistance, 0f);
     }
 
     private void OnDrawGizmos()

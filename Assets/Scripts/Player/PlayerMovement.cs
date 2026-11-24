@@ -1,7 +1,3 @@
-using System;
-using NUnit.Framework;
-using Unity.Hierarchy.Editor;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -55,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
         //Leemos el valor del vector2 directamente desde el input System
         moveinput = controls.Gameplay.Move.ReadValue<Vector2>();
         HandleJump();
+        HandleSaveForTest();
     }
 
     void FixedUpdate()
@@ -111,5 +108,13 @@ public class PlayerMovement : MonoBehaviour
     {
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(groundCheck.position,groundCheckRadius);
+    }
+
+    private void HandleSaveForTest()
+    {
+        if (Keyboard.current.pKey.wasPressedThisFrame)
+        {
+            SaveSystem.SaveData(GameManager.Instance.playerData);
+        }
     }
 }

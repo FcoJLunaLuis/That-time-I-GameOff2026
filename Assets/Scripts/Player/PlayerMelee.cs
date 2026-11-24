@@ -1,5 +1,4 @@
-using System;
-using Unity.VisualScripting;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,9 +19,13 @@ public class PlayerMelee : MonoBehaviour
     [SerializeField] private Color chargeYellow = Color.yellow;
     [SerializeField] private Color chargeRed = Color.red;
 
+    private Vector2 lastAimDirection = Vector2.right;
+    private float attackPointDistance = 0.2f;
+
     private void Update()
     {
         HandleMeleeInput();
+        HandleAimInput();
     }
 
     private void HandleMeleeInput()
@@ -97,6 +100,29 @@ public class PlayerMelee : MonoBehaviour
                 playerSpriteRenderer.color = chargeRed;
                 break;
         }
+    }
+
+    private void HandleAimInput()
+    {
+        
+        if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+        {
+            lastAimDirection = Vector2.left;
+            UpdateAtackPointPotition(Vector2.left);
+        }
+        else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+        {
+            lastAimDirection = Vector2.right;
+            UpdateAtackPointPotition(Vector2.right);
+        }
+    }
+
+    private void UpdateAtackPointPotition(Vector2 direction)
+    {
+        if(attackPoint == null) return;
+
+        //Multiplicamos la direccion por la distancia desea para colocar el firepointal frente arriba o abajo
+        attackPoint.localPosition = new Vector3(direction.x * attackPointDistance, direction.y * attackPointDistance, 0f);
     }
 
     private void OnDrawGizmosSelected()

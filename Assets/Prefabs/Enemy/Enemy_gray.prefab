@@ -341,7 +341,7 @@ MonoBehaviour:
   checkDistance: 0.4
   groundLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 1280
   attackPoint: {fileID: 2686757590676291530}
   meleeRadius: 0.8
   attackDamage: 20

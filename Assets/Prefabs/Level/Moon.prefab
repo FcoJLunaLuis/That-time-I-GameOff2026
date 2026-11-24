@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DistanMoonFollow
   cameraTransform: {fileID: 0}
   playerTransform: {fileID: 0}
-  restOffSetFromCamera: {x: 87.3, y: 4.5}
+  restOffSetFromCamera: {x: 97.5, y: 4.5}
   movementLagFactor: 1
   maxLagOffset: 1
   smoothTime: 0.65

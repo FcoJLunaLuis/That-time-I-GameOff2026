@@ -139,6 +139,9 @@ MonoBehaviour:
   lifetime: 1
   deflectionAngle: 35
   speedMultiplierOnHit: 0.6
+  solidLayers:
+    serializedVersion: 2
+    m_Bits: 768
 --- !u!61 &-6416114422824444953
 BoxCollider2D:
   m_ObjectHideFlags: 0

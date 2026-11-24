@@ -1,4 +1,3 @@
-using System.Numerics;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -15,6 +14,9 @@ public class Proyectil : MonoBehaviour
     [Header("Configuracion de Rebote/Degradacion")]
     [SerializeField] private float deflectionAngle = 35f;
     [SerializeField] private float speedMultiplierOnHit = 0.6f; //1.0 es la velocidad normal, 0.6 reduce la velocidad en 40%
+
+    [Header("Layers con las que interactua")]
+    [SerializeField] private LayerMask solidLayers;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
 
@@ -30,7 +32,7 @@ public class Proyectil : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
-    public void Launch(UnityEngine.Vector2 direction)
+    public void Launch(Vector2 direction)
     {
         //Aplica velocidad lineal en la direccion dodne aputna el jugador
         rb.linearVelocity = direction.normalized * speed;
@@ -66,6 +68,14 @@ public class Proyectil : MonoBehaviour
                 Destroy(gameObject);
                 //enemy.TakeDamage(type);    
             }
+        }
+        Debug.Log("Pase el if");
+
+        bool hitSolid = (solidLayers.value & (1 << collision.gameObject.layer)) != 0;
+        if (hitSolid)
+        {
+            Debug.Log("Yeah we toque la pared");
+            Destroy(gameObject);
         }
     }
 
