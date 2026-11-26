@@ -50,17 +50,6 @@ public class Enemy : MonoBehaviour
                 Die(); // Si ya es gris, cualquier proyectil podria eliminarlo
                 break;
         }
-
-
-        /* if (incomingType >= enemyShieldType)
-        {
-            Debug.Log($"Enemigo {enemyShieldType} destruido por proyectil {incomingType}");
-            Destroy(gameObject);
-        }
-        else
-        {
-            Debug.Log($"El proyectil {incomingType} reboto sin hacer daño contra el enemigo {enemyShieldType}");
-        } */
     }
 
     private void UpdateEnemyVisuals()

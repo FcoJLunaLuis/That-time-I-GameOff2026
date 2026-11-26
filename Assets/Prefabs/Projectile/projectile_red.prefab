@@ -138,7 +138,7 @@ MonoBehaviour:
   speed: 12
   lifetime: 1
   deflectionAngle: 35
-  speedMultiplierOnHit: 0.4
+  speedMultiplierOnHit: 1
   solidLayers:
     serializedVersion: 2
     m_Bits: 768

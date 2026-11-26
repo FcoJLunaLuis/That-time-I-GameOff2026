@@ -16,6 +16,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float fallMultiplier = 2.5f;
     [SerializeField] private float cortarJumpHeight = 0.5f;
+    [SerializeField] private float coyoteTime = 0.12f;
+    private float coyoteTimeCounter;
 
     private bool isGrounded;
     private bool isJumping;
@@ -70,15 +72,25 @@ public class PlayerMovement : MonoBehaviour
         //Revisar si tocamos el suelo
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius,groundLayer);
 
+        if (isGrounded)
+        {
+            coyoteTimeCounter = coyoteTime;
+        }
+        else
+        {
+            coyoteTimeCounter -= Time.deltaTime;
+        }
+
         //Si tocamos el suelo y ya ibamos cayendo, resetamos el estado de salto
         if (isGrounded && rb.linearVelocity.y <= 0.1f)
         {
             isJumping = false;
         }
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && coyoteTimeCounter > 0f && !isJumping)
         {
             isJumping = true;
+            coyoteTimeCounter = 0f;
             jumpStartY = transform.position.y; //Guardamos la altura desde donde despego
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }

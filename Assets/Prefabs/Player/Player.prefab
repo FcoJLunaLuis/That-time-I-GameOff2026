@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 3776870376233851461}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.786, z: 0}
+  m_LocalPosition: {x: 0.113, y: -0.786, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -87,7 +87,7 @@ Transform:
   m_GameObject: {fileID: 5149788939230880090}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalPosition: {x: 0.512, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -373,16 +373,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d14349613f823b24ea968e17a65cac47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 6
+  moveSpeed: 8
   jumpForce: 10
   maxJumpHeigth: 3
   groundCheck: {fileID: 2637320180906565723}
-  groundCheckRadius: 0.2
+  groundCheckRadius: 0.37
   groundLayer:
     serializedVersion: 2
     m_Bits: 1280
   fallMultiplier: 3
   cortarJumpHeight: 1.8
+  coyoteTime: 0.12
 --- !u!114 &8845098729776253175
 MonoBehaviour:
   m_ObjectHideFlags: 0

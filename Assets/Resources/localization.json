@@ -10,6 +10,10 @@
     { "key": "UI_PAUSE_MENU","en": "Pause", "es":"Pausa"},
     { "key": "UI_UNPAUSE_BTN","en":"Resume","es":"Continuar"},
     { "key": "UI_RESTART_LEVEL","en":"Restart Level","es":"Reiniciar"},
-    {"key":"TITLE_SCREEN_DEMOMENTO","en":"Shifting sides","es":"Cambiando Lugares"}
+    {"key":"TITLE_SCREEN_DEMOMENTO","en":"Shifting sides","es":"Cambiando Lugares"},
+    {"key":"TITLE_SCREEN", "en":"Title Screen", "es": "Pantalla de titulo"},
+    {"key":"UI_START_BUTTON","en":"Start Game", "es":"Iniciar juego"},
+    {"key":"UI_CREDITS_BUTTON", "en":"Credits","es":"Creditos"},
+    {"key":"UI_EXIT_GAME_BUTTON","en":"Exit game","es":"Salir del juego"}
   ]
 }

@@ -3,6 +3,11 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Proyectil : MonoBehaviour
 {
+    public enum ProjectailOwner
+    {
+        Player,
+        Boss
+    }
     [Header("Tipo de proyectil")]
     public ProjectileType type;
 
@@ -17,6 +22,9 @@ public class Proyectil : MonoBehaviour
 
     [Header("Layers con las que interactua")]
     [SerializeField] private LayerMask solidLayers;
+
+    [Header("Quien disparo el proyectil")]
+    [SerializeField] private ProjectailOwner dueñoProjectil;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
 
@@ -40,7 +48,9 @@ public class Proyectil : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.TryGetComponent<Enemy>(out Enemy enemy))
+        if (dueñoProjectil == ProjectailOwner.Player)
+        {
+            if (collision.TryGetComponent<Enemy>(out Enemy enemy))
         {
             if(type >= enemy.enemyType)
             {
@@ -69,15 +79,56 @@ public class Proyectil : MonoBehaviour
                 //enemy.TakeDamage(type);    
             }
         }
-        Debug.Log("Pase el if");
+
+        if (collision.TryGetComponent<BossBehavior>(out BossBehavior boss))
+        {
+            if(type >= boss.GetShieldState())
+            {
+                //1. Aplicamos daño al enemigo
+                boss.ReciveHit(type);
+
+                //2. Evaluamos si debe degradarse (Rojo -> Amarillo o Amarillo -> Gris)
+                if (type == ProjectileType.Red)
+                {
+                    DowngradeProjectile(ProjectileType.Yellow, Color.yellow);
+                }
+                else if (type == ProjectileType.Yellow)
+                {
+                    DowngradeProjectile(ProjectileType.Gray,Color.gray);
+                }
+                else
+                {
+                    //Si era grios, se destruye al impactar
+                    Destroy(gameObject);
+                }
+            }
+            else
+            {
+                // Si el proyectil es muy debil para este enemigo  rebota sin hacer daño o se destruye
+                Destroy(gameObject);
+                //enemy.TakeDamage(type);    
+            }
+        }
+        }
+
+        if (dueñoProjectil == ProjectailOwner.Boss)
+        {
+            if (collision.CompareTag("Player"))
+        {
+            PlayerHealt playerHealt = collision.GetComponent<PlayerHealt>();
+            playerHealt.TakeDamage(20);
+            Destroy(gameObject);
+        }
+        }
 
         bool hitSolid = (solidLayers.value & (1 << collision.gameObject.layer)) != 0;
         if (hitSolid)
         {
-            Debug.Log("Yeah we toque la pared");
             Destroy(gameObject);
         }
     }
+
+
 
     private void DowngradeProjectile(ProjectileType newType, Color newColor)
     {

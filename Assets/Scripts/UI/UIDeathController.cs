@@ -8,6 +8,7 @@ public class UIDeathController : MonoBehaviour
     [Header("Referencias UI")]
     [SerializeField] private GameObject deathCanvas;
     [SerializeField] private Button btn_retry;
+    [SerializeField] private string mainMenuSceneName = "";
 
     [Header("Vida Jugador")]
     [SerializeField] private PlayerHealt playerHealt;
@@ -81,6 +82,15 @@ public class UIDeathController : MonoBehaviour
         Scene currentScene = SceneManager.GetActiveScene();
         SceneManager.LoadScene(currentScene.buildIndex);        
 
+    }
+
+    public void MainMenu()
+    {
+        Time.timeScale = 1f;
+        if (!string.IsNullOrEmpty(mainMenuSceneName))
+        {
+            SceneManager.LoadScene(mainMenuSceneName);
+        }
     }
 
 

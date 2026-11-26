@@ -19,8 +19,7 @@ public class PlayerMelee : MonoBehaviour
     [SerializeField] private Color chargeYellow = Color.yellow;
     [SerializeField] private Color chargeRed = Color.red;
 
-    private Vector2 lastAimDirection = Vector2.right;
-    private float attackPointDistance = 0.2f;
+    private float attackPointDistance = 0.5f;
 
     private void Update()
     {
@@ -37,6 +36,7 @@ public class PlayerMelee : MonoBehaviour
         //Usaremos la tecla J
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
+            Debug.Log("Presionando J!!");
             Attack();
         }
     }
@@ -54,11 +54,23 @@ public class PlayerMelee : MonoBehaviour
     private void Attack()
     {
         Debug.Log("Slash");
+        bool usedCharge = hasChargeWeapon;
+        ProjectileType hitType = usedCharge ? currentWeapongCharge : ProjectileType.Gray;
         //1.- Detectamos enemigos en rango del attackPoint
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
-        foreach(Collider2D enemyCollider in hitEnemies)
+
+        foreach(Collider2D hitCollider in hitEnemies)
         {
-            Enemy enemy = enemyCollider.GetComponent<Enemy>();
+            if (hitCollider.TryGetComponent<Enemy>(out Enemy enemy))
+            {
+                enemy.TakeDamage(currentWeapongCharge);
+            }
+
+            if (hitCollider.TryGetComponent<BossBehavior>(out BossBehavior boss))
+            {
+                boss.ReciveHit(hitType);
+            }
+            /* Enemy enemy = enemyCollider.GetComponent<Enemy>();
             if (enemy != null)
             {
                 if (hasChargeWeapon) 
@@ -73,7 +85,12 @@ public class PlayerMelee : MonoBehaviour
                 {
                     enemy.TakeDamage(ProjectileType.Gray);
                 }
-            }
+            } */
+        }
+
+        if (usedCharge)
+        {
+            ConsumeCharge();
         }
     }
 
@@ -107,12 +124,10 @@ public class PlayerMelee : MonoBehaviour
         
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
         {
-            lastAimDirection = Vector2.left;
             UpdateAtackPointPotition(Vector2.left);
         }
         else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
         {
-            lastAimDirection = Vector2.right;
             UpdateAtackPointPotition(Vector2.right);
         }
     }

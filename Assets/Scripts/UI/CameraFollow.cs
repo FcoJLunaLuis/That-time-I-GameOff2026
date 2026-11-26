@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class CaneraFollow : MonoBehaviour
@@ -12,13 +11,20 @@ public class CaneraFollow : MonoBehaviour
     [SerializeField] private Transform limitMin;
     [SerializeField] private Transform limitMax;
 
+
     private Camera cam;
     private Vector3 currentVelocity = Vector3.zero;
 
     private float minX, maxX, minY, maxY;
 
+    private Transform deafaultMin;
+    private Transform defaultMax;
+
     private void Start() {
         cam = GetComponent<Camera>();
+
+        defaultMax = limitMax;
+        deafaultMin = limitMin;
 
         //Si asignaste los limites en la escena, calculamos el area permitida
         if (limitMin != null && limitMax != null)
@@ -46,6 +52,22 @@ public class CaneraFollow : MonoBehaviour
         //3 Seguimiento sauyave con smoothDamp
 
         transform.position = Vector3.SmoothDamp(transform.position,targetPosition, ref currentVelocity, smoothTime);
+    }
+
+    public void NewLimits(Transform newMin, Transform newMax)
+    {
+        limitMin = newMin;
+        limitMax = newMax;
+
+        if (limitMin != null && limitMax != null)
+        {
+            CalcularCameraBounds();
+        }
+    }
+
+    public void RestoreOriginalLimits()
+    {
+        NewLimits(deafaultMin, defaultMax);
     }
 
     private void CalcularCameraBounds()

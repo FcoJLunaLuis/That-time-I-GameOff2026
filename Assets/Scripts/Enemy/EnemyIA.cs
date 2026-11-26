@@ -126,7 +126,7 @@ public class EnemyIA : MonoBehaviour
         float directionToPlayer = player.position.x - transform.position.x;
 
         if(directionToPlayer > 0.1f && facingDirection == -1) Flip();
-        else if (directionToPlayer < -0.1 && facingDirection == 1) Flip();
+        else if (directionToPlayer < -0.1f && facingDirection == 1) Flip();
 
         //Verificar que no se suicide saltando a un abismo mientras te persigue
         bool hasGround = Physics2D.Raycast(edgeCheck.position, Vector2.down, checkDistance, groundLayer);

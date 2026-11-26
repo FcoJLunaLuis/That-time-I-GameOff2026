@@ -1,13 +1,24 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
+    [Header("Boton Continuar")]
+    [SerializeField] private GameObject continueBtn;
     //Patron Singleton para acceder facilmente al manager desde cualqueir script ej GameManager.Instance...
     public static GameManager Instance {get; private set;}
 
     public GameData playerData;
-    
+
+    private void OnEnable()
+    {
+        bool hasSaveData = GameManager.Instance != null && GameManager.Instance.playerData.unLockedLevel > 1;
+        if (continueBtn != null)
+        {
+            continueBtn.SetActive(hasSaveData);
+        }
+    }
 
     private void Awake()
     {
