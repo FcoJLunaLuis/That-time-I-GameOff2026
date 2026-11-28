@@ -1,8 +1,8 @@
 {
   "entries": [
-    { "key": "UI_VICTORY", "en": "LEVEL COMPLETE", "es": "¡NIVEL COMPLETADO!" },
-    { "key": "UI_CONTINUE", "en": "CONTINUE", "es": "CONTINUAR" },
-    { "key": "UI_MAIN_MENU", "en": "MAIN MENU", "es": "MENÚ PRINCIPAL" },
+    { "key": "UI_VICTORY", "en": "Level complete", "es": "¡Nivel completado!" },
+    { "key": "UI_CONTINUE", "en": "Continue", "es": "Continuar" },
+    { "key": "UI_MAIN_MENU", "en": "Main menu", "es": "Menú principal" },
     { "key": "UI_Text_Test", "en": "Text Test", "es": "Texto de prueba"},
     { "key": "UI_DEATH_TITTLE", "en":"You has faile", "es":"Has fallado"},
     { "key": "UI_DEATH_MESSAGE","en":"You has try your best","es":"Hiciste lo mejor que pudiste"},
@@ -12,8 +12,10 @@
     { "key": "UI_RESTART_LEVEL","en":"Restart Level","es":"Reiniciar"},
     {"key":"TITLE_SCREEN_DEMOMENTO","en":"Shifting sides","es":"Cambiando Lugares"},
     {"key":"TITLE_SCREEN", "en":"Title Screen", "es": "Pantalla de titulo"},
-    {"key":"UI_START_BUTTON","en":"Start Game", "es":"Iniciar juego"},
+    {"key":"UI_START_BUTTON","en":"New Game", "es":"Juego nuevo"},
     {"key":"UI_CREDITS_BUTTON", "en":"Credits","es":"Creditos"},
-    {"key":"UI_EXIT_GAME_BUTTON","en":"Exit game","es":"Salir del juego"}
+    {"key":"UI_EXIT_GAME_BUTTON","en":"Exit game","es":"Salir del juego"},
+    {"key": "UI_EN_ES_BUTTON", "en": "ES", "es": "EN"},
+    {"key": "UI_TNX_PLAYING_LBL","en":"Thanks for playing this game :3", "es": "Gracias por jugar mi jueguito feo :3"}
   ]
 }

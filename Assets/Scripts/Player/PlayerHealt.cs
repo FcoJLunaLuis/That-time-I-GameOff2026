@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using NUnit.Framework;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -16,6 +18,8 @@ public class PlayerHealt : MonoBehaviour
 
     [Header("Referencias HUD")]
     [SerializeField] private Image healtBarFill;
+    [SerializeField] private Animator anim;
+    [SerializeField] private float deathScreenDelay = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,6 +27,10 @@ public class PlayerHealt : MonoBehaviour
         currentHealt = maxHealth;
         isDead = false;
         UpdateHealthUI();
+        if (anim == null)
+        {
+            anim = GetComponent<Animator>();
+        }
     }
 
     private void Update()
@@ -39,6 +47,8 @@ public class PlayerHealt : MonoBehaviour
         if (isDead || damageAmount <= 0) return;
 
         currentHealt = Mathf.Clamp(currentHealt - damageAmount, 0, maxHealth); //Evita que baje de 0
+
+        anim.SetTrigger("damage_take");
 
         UpdateHealthUI();
 
@@ -75,12 +85,31 @@ public class PlayerHealt : MonoBehaviour
             healtBarFill.fillAmount = (float)currentHealt / maxHealth;
         }
     }
+    
 
     private void Die()
     {
         if(isDead) return;
         isDead = true;
-        Debug.Log("El jugador ha morido");
+
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+        
+        anim.SetTrigger("die");
+
+        gameObject.GetComponent<PlayerMovement>().enabled = false;
+        gameObject.GetComponent<PlayerShooter>().enabled = false;
+
+        StartCoroutine(DieSequence());
+    }
+
+    private IEnumerator DieSequence()
+    {
+        yield return new WaitForSeconds(deathScreenDelay);
         OnPlayerDied?.Invoke();
     }
 }

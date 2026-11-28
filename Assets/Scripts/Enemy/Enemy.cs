@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -10,9 +10,16 @@ public class Enemy : MonoBehaviour
     [Header("Referencias Visuales")]
     [SerializeField] private SpriteRenderer enemyRender;
     [SerializeField] private SpriteRenderer shieldRender;
-    [SerializeField] private Color noShield = Color.gray;
+    [SerializeField] private Color noShield = Color.white;
     [SerializeField] private Color yellowShield = Color.yellow;
     [SerializeField] private Color redShield = Color.red;
+    [SerializeField] private float timeToDie = 1f;
+
+    [Header("Animator Controller")]
+    [SerializeField] private Animator anim;
+    [SerializeField] private Animator shieldAnim;
+
+    private bool isDead = false;
 
     void Start()
     {
@@ -21,7 +28,13 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(ProjectileType incomingType)
     {
-    
+
+        if(anim == null) return;
+        if(shieldAnim == null)return;
+
+        anim.SetTrigger("got_hit");
+        shieldAnim.SetTrigger("got_hit");
+        
         //evalua la interaccion segun el tipo de escudo acutal del enemigo
         switch (enemyShieldType)
         {
@@ -47,6 +60,7 @@ public class Enemy : MonoBehaviour
                 break;
             
             case EnemyShieldType.Gray:
+                isDead = true;
                 Die(); // Si ya es gris, cualquier proyectil podria eliminarlo
                 break;
         }
@@ -55,7 +69,7 @@ public class Enemy : MonoBehaviour
     private void UpdateEnemyVisuals()
     {
         if(enemyRender == null) return;
-        enemyRender.color = Color.gray;
+        enemyRender.color = Color.white;
 
         //Cambiamos el color del sprite del enemigo para que el jugador sepa visualmente su estado
         switch (enemyShieldType)
@@ -75,6 +89,22 @@ public class Enemy : MonoBehaviour
 
     private void Die()
     {
+        anim.SetTrigger("die");
+        gameObject.GetComponent<Collider2D>().enabled =false;
+        Rigidbody2D rb = gameObject.GetComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Static;
+        rb.linearVelocity = Vector2.zero;
+        StartCoroutine(DieSequence());
+    }
+
+    private IEnumerator DieSequence()
+    {
+        yield return new WaitForSeconds(timeToDie);
         Destroy(gameObject);
+    }
+
+    public bool getIsDead()
+    {
+        return isDead;
     }
 }

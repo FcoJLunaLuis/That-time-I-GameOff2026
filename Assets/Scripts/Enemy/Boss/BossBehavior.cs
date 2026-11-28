@@ -36,6 +36,9 @@ public class BossBehavior : MonoBehaviour
     [SerializeField] private Color redShieldColor = Color.red;
     [SerializeField] private Color yellowShieldColor = Color.yellow;
     [SerializeField] private Color unShieldColor = Color.white;
+    [SerializeField] private float timeToDie = 1f;
+    [SerializeField] private Animator bossAnim;
+    [SerializeField] private Animator shieldAnim;
 
     [Header("Restarurar limites de la camara")]
     [SerializeField] private CaneraFollow camera;
@@ -87,12 +90,18 @@ public class BossBehavior : MonoBehaviour
         if(Mathf.Abs(deltaX) < 0.05f) return;
         
         bossSpriteRenderer.flipX = deltaX < 0f;
+        bossShieldRenderer.flipX = deltaX < 0f;
         
     }
 
     public void ReciveHit(ProjectileType incomingType, int damageAmount = 1)
     {
         if(!canTakeDamage || currentBossHealth <= 0) return;
+        if(bossAnim == null) return;
+        if(shieldAnim == null) return;
+
+        bossAnim.SetTrigger("got_hit");
+        shieldAnim.SetTrigger("got_hit");
 
         switch (shieldState)
         {
@@ -158,6 +167,11 @@ public class BossBehavior : MonoBehaviour
     private void ShootGrayProjectile()
     {
         if (bossProjectile == null || firePoint == null || player == null) return;
+        if(bossAnim == null) return;
+        if(shieldAnim == null) return;
+        
+        bossAnim.SetTrigger("attacking");
+        shieldAnim.SetTrigger("attacking");
         
         Vector2 dir = (player.position - firePoint.position).normalized;
         float angle = Mathf.Atan2(dir.y,dir.x) * Mathf.Rad2Deg;
@@ -195,6 +209,14 @@ public class BossBehavior : MonoBehaviour
         {
             camera.RestoreOriginalLimits();
         }
+        bossShieldRenderer.enabled = false;
+        bossAnim.SetTrigger("die");
+        StartCoroutine(DieSequence());
+    }
+
+    private IEnumerator DieSequence()
+    {
+        yield return new WaitForSeconds(timeToDie);
         Destroy(gameObject);
     }
 

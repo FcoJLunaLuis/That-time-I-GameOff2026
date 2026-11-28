@@ -15,6 +15,8 @@ MonoBehaviour:
   m_TextureSources:
   - m_Texture: {fileID: 2800000, guid: 02a47a15870d5384a8b8e9752d849edf, type: 3}
     m_TileTemplate: {fileID: 0}
+  - m_Texture: {fileID: 2800000, guid: b570adf1ac38d0a4baeb4d41b0788de9, type: 3}
+    m_TileTemplate: {fileID: 0}
   m_CreateAtlas: 1
   m_ScriptablePacker: {fileID: 0}
   m_CellLayout: 0
@@ -58,6 +60,7 @@ SpriteAtlas:
     variantMultiplier: 1
     packables:
     - {fileID: 2800000, guid: 02a47a15870d5384a8b8e9752d849edf, type: 3}
+    - {fileID: 2800000, guid: b570adf1ac38d0a4baeb4d41b0788de9, type: 3}
     bindAsDefault: 1
     isAtlasV2: 1
     cachedData: {fileID: 0}

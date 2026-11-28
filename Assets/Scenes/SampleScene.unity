@@ -243,6 +243,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 803259647746182464, guid: de025e6b02bdeae469bf8c3af81075f7, type: 3}
   m_PrefabInstance: {fileID: 8224868380517635389}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &329026134 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 141517937313829484, guid: 80f55b53f20304b42a978ad715ef67ec, type: 3}
+  m_PrefabInstance: {fileID: 576919859}
+  m_PrefabAsset: {fileID: 0}
 --- !u!20 &519420031 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 8053594563829602073, guid: 37d9c26136fc7164ba91ea75873b10c0, type: 3}
@@ -256,6 +261,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2387024199174330441, guid: 80f55b53f20304b42a978ad715ef67ec, type: 3}
+      propertyPath: anim
+      value: 
+      objectReference: {fileID: 329026134}
+    - target: {fileID: 2387024199174330441, guid: 80f55b53f20304b42a978ad715ef67ec, type: 3}
+      propertyPath: isStay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2387024199174330441, guid: 80f55b53f20304b42a978ad715ef67ec, type: 3}
+      propertyPath: currentState
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2387024199174330441, guid: 80f55b53f20304b42a978ad715ef67ec, type: 3}
       propertyPath: telegraphColor.b
       value: 1
@@ -274,7 +291,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4286211838933155173, guid: 80f55b53f20304b42a978ad715ef67ec, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.73
+      value: -2.23
       objectReference: {fileID: 0}
     - target: {fileID: 4286211838933155173, guid: 80f55b53f20304b42a978ad715ef67ec, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1603,6 +1620,10 @@ PrefabInstance:
     - target: {fileID: 288599902602233078, guid: 6adcbd86325f86648ba57bd321c7de1d, type: 3}
       propertyPath: m_Name
       value: Level_Goal
+      objectReference: {fileID: 0}
+    - target: {fileID: 288599902602233078, guid: 6adcbd86325f86648ba57bd321c7de1d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 450769997430536566, guid: 6adcbd86325f86648ba57bd321c7de1d, type: 3}
       propertyPath: m_LocalPosition.x

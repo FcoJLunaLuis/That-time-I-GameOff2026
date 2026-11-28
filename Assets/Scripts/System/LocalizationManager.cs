@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using UnityEditor.Localization.Editor;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [Serializable]
     public class LocalizationEntry

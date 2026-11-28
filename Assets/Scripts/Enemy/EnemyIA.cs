@@ -1,11 +1,12 @@
 
 using System.Collections;
+using NUnit.Framework;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyIA : MonoBehaviour
 {
-    public enum AIState {Patrol,Chase,Attack}
+    public enum AIState {Patrol,Chase,Attack,Stay}
 
     [Header("Estado actual(Solo lectura)")]
     [SerializeField] private AIState currentState = AIState.Patrol;
@@ -15,6 +16,7 @@ public class EnemyIA : MonoBehaviour
     [SerializeField] private float chaseSpeed = 3.5f;
     [SerializeField] private float detectionRange = 6f;
     [SerializeField] private float attackRange = 1.2f;
+    [SerializeField] private bool isStay = false;
 
     [Header("Sensores de Entorno(Para no caerse)")]
     [SerializeField] private Transform edgeCheck; //Punto frente a los pies para detectar abismos
@@ -33,6 +35,8 @@ public class EnemyIA : MonoBehaviour
     [Header("Feedback visual de ataque")]
     [SerializeField] private SpriteRenderer bodySprite;
     [SerializeField] private Color telegraphColor = Color.white;
+    [SerializeField] private Animator anim;
+    [SerializeField] private Animator shieldAnimator;
 
     private Rigidbody2D rb;
     private Transform player;
@@ -40,8 +44,11 @@ public class EnemyIA : MonoBehaviour
     private bool isAttacking = false;
     private float cdTimer = 0f;
 
+    private Enemy isDead;
+
     void Awake()
     {
+        isDead = GetComponent<Enemy>();
         rb = GetComponent<Rigidbody2D>();
     }
 
@@ -60,6 +67,9 @@ public class EnemyIA : MonoBehaviour
     void Update()
     {
         if(player == null) return;
+        if(anim == null)return;
+        if(shieldAnimator == null)return;
+
         if (cdTimer > 0)
         {
             cdTimer -= Time.deltaTime;
@@ -74,6 +84,8 @@ public class EnemyIA : MonoBehaviour
         if (distanceToPlayer <= attackRange && cdTimer <= 0f )
         {
             currentState = AIState.Attack;
+            anim.SetTrigger("attacking");
+            shieldAnimator.SetTrigger("attacking");
             StartCoroutine(PerformTelegraphedAttack());
         }
         else if(distanceToPlayer <= detectionRange)
@@ -83,6 +95,11 @@ public class EnemyIA : MonoBehaviour
         else
         {
             currentState = AIState.Patrol;
+        }
+
+        if (isStay)
+        {
+            currentState = AIState.Stay;
         }
     }
 
@@ -102,7 +119,18 @@ public class EnemyIA : MonoBehaviour
             case AIState.Chase:
                 ChaseBehavior();
                 break;
+            case AIState.Stay:
+                StayBehavior();
+                break;
         }
+    }
+
+    private void StayBehavior()
+    {
+        rb.linearVelocity = new Vector2(0f,rb.linearVelocity.y);
+        anim.SetBool("is_walking",false);
+        shieldAnimator.SetBool("is_walking",false);
+        
     }
 
     private void PatrolBehavior()
@@ -116,8 +144,14 @@ public class EnemyIA : MonoBehaviour
             Flip();
         }
 
-        rb.linearVelocity = new Vector2(patrolSpeed * facingDirection, rb.linearVelocity.y);
-
+        if (!isDead.getIsDead())
+        {
+            rb.linearVelocity = new Vector2(patrolSpeed * facingDirection, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
     }
 
     private void ChaseBehavior()
@@ -133,8 +167,16 @@ public class EnemyIA : MonoBehaviour
 
         if (hasGround)
         {
-            rb.linearVelocity = new Vector2(chaseSpeed * facingDirection, rb.linearVelocity.y);
-
+            if (!isDead.getIsDead())
+            {
+                rb.linearVelocity = new Vector2(chaseSpeed * facingDirection, rb.linearVelocity.y);    
+            }
+            else
+            {
+                
+                rb.linearVelocity = Vector2.zero;
+            }
+            
         }
         else
         {

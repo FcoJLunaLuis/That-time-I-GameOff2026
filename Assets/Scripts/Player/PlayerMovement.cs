@@ -17,9 +17,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float fallMultiplier = 2.5f;
     [SerializeField] private float cortarJumpHeight = 0.5f;
     [SerializeField] private float coyoteTime = 0.12f;
+
+    [SerializeField] private Animator anim;
     private float coyoteTimeCounter;
 
-    private bool isGrounded;
+    [SerializeField] private bool isGrounded;
     private bool isJumping;
     private float jumpStartY;
 
@@ -32,6 +34,10 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         // Evita que el objeto ruede o rote si choca con algo
         rb.freezeRotation = true;
+        if (anim == null)
+        {
+            anim = GetComponent<Animator>();    
+        }
 
         controls = new PlayerControls();
     }
@@ -59,18 +65,21 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(moveinput.x * moveSpeed, rb.linearVelocity.y);
+        bool isRunning = isGrounded && Mathf.Abs(rb.linearVelocity.x) > 0.1f;
+        anim.SetBool("isRuning",isRunning);
     }
 
     private void HandleJump()
     {
+        //Revisar si tocamos el suelo
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius,groundLayer);
+
+        anim.SetBool("isGrounded", isGrounded);
 
         if (GameManager.Instance != null && !GameManager.Instance.playerData.hasJumpAbility)
         {
             return;
         }
-
-        //Revisar si tocamos el suelo
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius,groundLayer);
 
         if (isGrounded)
         {
@@ -94,6 +103,8 @@ public class PlayerMovement : MonoBehaviour
             jumpStartY = transform.position.y; //Guardamos la altura desde donde despego
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
+
+        anim.SetFloat("velocityY",rb.linearVelocity.y);
 
         //Limite de altura (Techo invisible)
         if (isJumping && rb.linearVelocity.y > 0)

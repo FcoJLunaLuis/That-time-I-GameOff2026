@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,6 +18,8 @@ public class PlayerShooter : MonoBehaviour
 
     [Header("Conexion con HUD")]
     [SerializeField] private GameObject projectileHUD;
+    [SerializeField] private ProjectileCDHUD cooldownHud;
+    
 
     private Proyectil currentSelectedPrefab;
     private int currentIndex = 0;
@@ -48,7 +51,17 @@ public class PlayerShooter : MonoBehaviour
         HandleSwapOnProjectile();
 
         HandleAimInput();
+
+        UpdateCooldownVisuals();
         
+    }
+
+    private void UpdateCooldownVisuals()
+    {
+        if (cooldownHud == null) return;
+        
+        float remaining = Mathf.Max(0f, nextFireTime - Time.time);
+        cooldownHud.UpdateCooldownUI(remaining, fireCD);
     }
 
     private void UpdateTotalTypes()
@@ -286,6 +299,11 @@ public class PlayerShooter : MonoBehaviour
             //Dibujamos uan liena desde el personaje hasta el firepoint o ne la direccion de la mira
             Gizmos.DrawLine(transform.position, puntoDisparo.position);
         }
+    }
+
+    public Vector2 getLastAimDirection()
+    {
+        return lastAimDirection;
     }
 
 }

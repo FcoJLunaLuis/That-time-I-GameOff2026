@@ -21,6 +21,13 @@ public class PlayerMelee : MonoBehaviour
 
     private float attackPointDistance = 0.5f;
 
+    private Animator anim;
+
+    private void Awake()
+    {
+        anim = GetComponent<Animator>();
+    }
+
     private void Update()
     {
         HandleMeleeInput();
@@ -36,8 +43,8 @@ public class PlayerMelee : MonoBehaviour
         //Usaremos la tecla J
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
-            Debug.Log("Presionando J!!");
-            Attack();
+            anim.SetTrigger("attack");
+            //Attack();
         }
     }
 
@@ -51,9 +58,8 @@ public class PlayerMelee : MonoBehaviour
         Debug.Log($"Arma cargada con energia {typeToCharge}");
     }
 
-    private void Attack()
+    public void Attack()
     {
-        Debug.Log("Slash");
         bool usedCharge = hasChargeWeapon;
         ProjectileType hitType = usedCharge ? currentWeapongCharge : ProjectileType.Gray;
         //1.- Detectamos enemigos en rango del attackPoint
@@ -70,22 +76,6 @@ public class PlayerMelee : MonoBehaviour
             {
                 boss.ReciveHit(hitType);
             }
-            /* Enemy enemy = enemyCollider.GetComponent<Enemy>();
-            if (enemy != null)
-            {
-                if (hasChargeWeapon) 
-                {
-                    //Si el arma esta cargada, usamos el tipo de energia del proyectil para golpear al enemigo
-                    enemy.TakeDamage(currentWeapongCharge);
-                    
-                    //Consumimos la carga tras dar el golpe
-                    ConsumeCharge();
-                }
-                else
-                {
-                    enemy.TakeDamage(ProjectileType.Gray);
-                }
-            } */
         }
 
         if (usedCharge)

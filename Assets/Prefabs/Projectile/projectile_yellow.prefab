@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3705331021927708227}
   - component: {fileID: -997465122248883961}
   - component: {fileID: 8862217546015762822}
+  - component: {fileID: 5918314475496615651}
   m_Layer: 0
   m_Name: projectile_yellow
   m_TagString: Untagged
@@ -84,7 +85,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 105169053199506356, guid: cb005d26327558e4e924ea79284bc5af, type: 3}
+  m_Sprite: {fileID: -6802359061207334128, guid: 10fec7a3ade93334e9238fa70415cbe7, type: 3}
   m_Color: {r: 0.9529412, g: 1, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -142,6 +143,7 @@ MonoBehaviour:
   solidLayers:
     serializedVersion: 2
     m_Bits: 768
+  "due\xF1oProjectil": 0
 --- !u!61 &8862217546015762822
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -176,15 +178,37 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.33230543, y: -0.053568244}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.44, y: 0.52}
+    oldSize: {x: 1.3333334, y: 1}
     newSize: {x: 0.11, y: 0.13}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.44, y: 0.52}
+  m_Size: {x: 0.45815945, y: 0.4564445}
   m_EdgeRadius: 0
+--- !u!95 &5918314475496615651
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096451758681415154}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4a16b6334c6af634e9f9f0cdf1525d67, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
