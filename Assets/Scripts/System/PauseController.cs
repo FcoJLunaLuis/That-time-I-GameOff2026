@@ -1,4 +1,4 @@
-using NUnit.Framework;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -15,10 +15,7 @@ public class PauseController : MonoBehaviour
 
     [Header("Canvas de victoria")]
     [Tooltip("Aqui agrega el canvas de victoria pare evitar que se superponga el de pausa")]
-    [SerializeField] private GameObject victoryPanel;
 
-    [Header("Escenas")]
-    [SerializeField] private string mainMenuSceneName ="";
 
     private bool isPause;
     private bool isPlayerDead;
@@ -74,8 +71,6 @@ public class PauseController : MonoBehaviour
 
     public void TogglePause()
     {
-        bool isVictoryOpen = victoryPanel != null && victoryPanel.activeInHierarchy;
-        if(isPlayerDead || isVictoryOpen) return;
         if (isPlayerDead && !isPause) return;
         SetPauseState(!isPause);
     }
@@ -95,10 +90,7 @@ public class PauseController : MonoBehaviour
     public void GoToMainMenu(){
         Time.timeScale = 1f;
         isPause = false;
-        if (!string.IsNullOrEmpty(mainMenuSceneName))
-        {
-            SceneManager.LoadScene(mainMenuSceneName);
-        }
+        SceneTransitionManager.Instance.LoadScene("MainMenu");
     }
 
     private void SetPauseState(bool pause, bool force = false)

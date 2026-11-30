@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,7 +10,7 @@ public class VictoryMenu : MonoBehaviour
 
         //Aqui podemos cargar el siguiente nivel cargando la nueva escena
         int currenctSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(currenctSceneIndex +1); 
+        SceneTransitionManager.Instance.LoadScene(GetSceneNameForLevel(currenctSceneIndex)); 
     }
 
     //Metodo para regresar al menu principal
@@ -19,5 +18,10 @@ public class VictoryMenu : MonoBehaviour
     {
         Time.timeScale =1f;
         SceneManager.LoadScene("MainMenu");
+    }
+
+    private string GetSceneNameForLevel(int levelNumber)
+    {
+        return $"Level_0{levelNumber+1}";
     }
 }

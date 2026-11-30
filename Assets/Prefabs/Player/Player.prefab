@@ -314,6 +314,11 @@ MonoBehaviour:
   firePointDistance: 0.6
   fireCD: 1
   projectileHUD: {fileID: 0}
+  cooldownHud: {fileID: 0}
+  shootSound: {fileID: 8300000, guid: 467fe959f356da84e917f118682c0f24, type: 3}
+  clipSwap: {fileID: 8300000, guid: 25ef71f0ed4c1a140a80498aac517b4c, type: 3}
+  swapVolumne: 0.75
+  shootVolumne: 0.75
 --- !u!114 &7752599930126712196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -337,6 +342,8 @@ MonoBehaviour:
   normalColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   chargeYellow: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   chargeRed: {r: 1, g: 0, b: 0, a: 1}
+  swordSlash: {fileID: 8300000, guid: 50d273da7f58a5c48a431c64e72cde36, type: 3}
+  slashVolume: 0.75
 --- !u!114 &4769344555498621409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,6 +362,10 @@ MonoBehaviour:
   healtBarFill: {fileID: 0}
   anim: {fileID: 0}
   deathScreenDelay: 1
+  takeDamage: {fileID: 8300000, guid: 76acf260cf7cab64c8a3f8b38514e28a, type: 3}
+  playerDie: {fileID: 8300000, guid: 90abc162c538dca49b67cbf5b72cd4d7, type: 3}
+  volumeDamage: 0.75
+  volumeDie: 0.75
 --- !u!114 &7464816355879341540
 MonoBehaviour:
   m_ObjectHideFlags: 0

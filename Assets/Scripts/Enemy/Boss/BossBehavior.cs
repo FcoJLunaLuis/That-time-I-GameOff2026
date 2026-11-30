@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 
@@ -40,8 +41,17 @@ public class BossBehavior : MonoBehaviour
     [SerializeField] private Animator bossAnim;
     [SerializeField] private Animator shieldAnim;
 
-    [Header("Restarurar limites de la camara")]
+    [Header("Restarurar limites de la camara y la musica")]
     [SerializeField] private CaneraFollow camera;
+    [SerializeField] private SceneMusicTrigger levelMusicTrigger;
+
+    [Header("SFX")]
+    [SerializeField] private AudioClip clipBossAttack;
+    [SerializeField] private AudioClip clipBossDie;
+    [SerializeField] private AudioClip clipBossHit;
+    [SerializeField] private float bossAttackVolume = 0.75f;
+    [SerializeField] private float bossDieVolume = 0.75f;
+    [SerializeField] private float bossHitVolume = 0.75f;
 
     private void Awake()
     {
@@ -102,6 +112,8 @@ public class BossBehavior : MonoBehaviour
 
         bossAnim.SetTrigger("got_hit");
         shieldAnim.SetTrigger("got_hit");
+
+        SFXManager.Instance.PlaySFX(clipBossHit,bossHitVolume);
 
         switch (shieldState)
         {
@@ -172,6 +184,8 @@ public class BossBehavior : MonoBehaviour
         
         bossAnim.SetTrigger("attacking");
         shieldAnim.SetTrigger("attacking");
+
+        SFXManager.Instance.PlaySFX(clipBossAttack,bossAttackVolume);
         
         Vector2 dir = (player.position - firePoint.position).normalized;
         float angle = Mathf.Atan2(dir.y,dir.x) * Mathf.Rad2Deg;
@@ -211,6 +225,10 @@ public class BossBehavior : MonoBehaviour
         }
         bossShieldRenderer.enabled = false;
         bossAnim.SetTrigger("die");
+
+        SFXManager.Instance.PlaySFX(clipBossDie,bossDieVolume);
+
+        levelMusicTrigger.PlaySceneMusic();
         StartCoroutine(DieSequence());
     }
 

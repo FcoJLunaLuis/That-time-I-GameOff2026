@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Collision2D))]
@@ -17,6 +16,7 @@ public class BossCameraZoneTrigger : MonoBehaviour
 
     [Header("Inicializar al boss")]
     [SerializeField] private GameObject BossPrefab;
+    [SerializeField] private SceneMusicTrigger bossMusicTrigger;
 
 
     private void Reset()
@@ -35,6 +35,7 @@ public class BossCameraZoneTrigger : MonoBehaviour
             {
                 cameraFollow.NewLimits(nuevoLimiteMin,nuevoLimiteMax);
             }
+            bossMusicTrigger.PlaySceneMusic();
             BossPrefab.SetActive(true);
         }
         else
@@ -48,7 +49,6 @@ public class BossCameraZoneTrigger : MonoBehaviour
                 cameraFollow.RestoreOriginalLimits();
              }
         }
-
         gameObject.SetActive(false);
     }
 }

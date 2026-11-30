@@ -1,7 +1,5 @@
-using System;
 using UnityEngine.UI;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class ProjectileUI : MonoBehaviour
 {
@@ -16,6 +14,11 @@ public class ProjectileUI : MonoBehaviour
     [SerializeField] private Color yellowColor = Color.yellow;
 
     [SerializeField] private Color redColor = Color.red;
+
+    [Header("Visualizar CD de projectil")]
+    [SerializeField] private Image fillIcon;
+    [SerializeField] private Color readyColor = Color.white;
+    [SerializeField] private Color cdColor = new Color(0.5f,0.5f,0.5f,1f);
 
     private bool hasProjectileAbility = false;
 
@@ -34,23 +37,6 @@ public class ProjectileUI : MonoBehaviour
         UpdateVisuals();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        /* if(!hasProjectileAbility )return;
-
-        if (Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            currentIndex = (currentIndex + 1) % totalTypes; //Avanza y da la vuelta
-            UpdateVisuals();
-        }
-
-        if (Keyboard.current.qKey.wasPressedThisFrame)
-        {
-            currentIndex = (currentIndex -1 + totalTypes) % totalTypes; //Retrocede y da la vuetla si baj de 0, por que saben, estamos usando indexes
-            UpdateVisuals();
-        } */
-    }
 
     public void SetSelectedProjectile(int index)
     {
@@ -93,6 +79,51 @@ public class ProjectileUI : MonoBehaviour
                 projectileDisplayImage.color = redColor;
                 break;
 
+        }
+    }
+
+    public void UpdateCooldownUI(float remainingTime, float totalCooldown)
+    {
+        if(fillIcon == null)return;
+
+        if (totalCooldown <= 0f || remainingTime <= 0f)
+        {
+            fillIcon.fillAmount = 1f;
+            fillIcon.color = GetCurrentColor();
+
+            if(projectileDisplayImage != null) projectileDisplayImage.color = readyColor;
+            return;
+        }
+
+        float progress = Mathf.Clamp01(remainingTime / totalCooldown);
+
+        fillIcon.fillAmount = progress;
+        fillIcon.color = cdColor;
+
+        if (projectileDisplayImage != null)
+        {
+            projectileDisplayImage.color = cdColor;
+        }
+    }
+
+    private Color GetCurrentColor()
+    {
+        switch (currentIndex)
+        {
+            case 0:
+                return grayColor;
+                
+
+            case 1:
+                return yellowColor;
+                
+
+            case 2:
+                return redColor;
+
+            default:
+                return Color.white;
+                
         }
     }
 }

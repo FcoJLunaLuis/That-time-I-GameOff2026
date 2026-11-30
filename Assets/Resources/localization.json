@@ -16,6 +16,9 @@
     {"key":"UI_CREDITS_BUTTON", "en":"Credits","es":"Creditos"},
     {"key":"UI_EXIT_GAME_BUTTON","en":"Exit game","es":"Salir del juego"},
     {"key": "UI_EN_ES_BUTTON", "en": "ES", "es": "EN"},
-    {"key": "UI_TNX_PLAYING_LBL","en":"Thanks for playing this game :3", "es": "Gracias por jugar mi jueguito feo :3"}
+    {"key": "UI_TNX_PLAYING_LBL","en":"Thanks for playing this game :3", "es": "Gracias por jugar mi jueguito feo :3"},
+    {"key":"UI_MAINMENU_TIP","en":"New game will restart your progress","es":"Nuevo juego reiniciara tu progreso"},
+    {"key": "UI_FINAL_MESSAGE","en":"You has fillany made it","es":"Por fin llegaste al trono"},
+    {"key":"UI_THANKS","en":"Huge thanks to all my friends and family for supporting me throughout the development of this game. The final week was absolute hell, thank you <3","es":"Quiero agradecer a todos mis amigos y familiares que me apoyaron durante el desarrollo de este juego, la ultima semana fue infernal, gracias <3"}
   ]
 }

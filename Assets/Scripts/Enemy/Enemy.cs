@@ -19,6 +19,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Animator anim;
     [SerializeField] private Animator shieldAnim;
 
+    [Header("SFX")]
+    [SerializeField] private AudioClip clipDie;
+    [SerializeField] private float dieVolume = 0.75f;
+
     private bool isDead = false;
 
     void Start()
@@ -94,6 +98,8 @@ public class Enemy : MonoBehaviour
         Rigidbody2D rb = gameObject.GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Static;
         rb.linearVelocity = Vector2.zero;
+        gameObject.GetComponentInChildren<EnemyIA>().enabled = false;
+        SFXManager.Instance.PlaySFX(clipDie,dieVolume);
         StartCoroutine(DieSequence());
     }
 

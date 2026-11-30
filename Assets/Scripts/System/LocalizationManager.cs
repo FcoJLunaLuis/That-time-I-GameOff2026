@@ -20,8 +20,7 @@ public class LocalizationManager : MonoBehaviour
 {
      public static LocalizationManager Instance {get; private set;}
 
-     [SerializeField]
-     private string currentLanguage = "en"; //Por defecto ingles para la jam
+     [SerializeField] private string currentLanguage = "en"; //Por defecto ingles para la jam
      private Dictionary<string, LocalizationEntry> lookup = new Dictionary<string, LocalizationEntry>();
 
     private void Awake()
@@ -83,5 +82,10 @@ public class LocalizationManager : MonoBehaviour
     public void ToggleLanguage()
     {
         SetLanguage(currentLanguage == "en" ? "es" : "en");
+    }
+
+    public string GetCurrentLanguage()
+    {
+        return currentLanguage;
     }
 }

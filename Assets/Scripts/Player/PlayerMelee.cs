@@ -19,6 +19,10 @@ public class PlayerMelee : MonoBehaviour
     [SerializeField] private Color chargeYellow = Color.yellow;
     [SerializeField] private Color chargeRed = Color.red;
 
+    [Header("SFX melee")]
+    [SerializeField] private AudioClip swordSlash;
+    [SerializeField] private float slashVolume = 0.75f;
+
     private float attackPointDistance = 0.5f;
 
     private Animator anim;
@@ -64,6 +68,8 @@ public class PlayerMelee : MonoBehaviour
         ProjectileType hitType = usedCharge ? currentWeapongCharge : ProjectileType.Gray;
         //1.- Detectamos enemigos en rango del attackPoint
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
+
+        SFXManager.Instance.PlaySFX(swordSlash,slashVolume);
 
         foreach(Collider2D hitCollider in hitEnemies)
         {

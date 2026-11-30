@@ -1,6 +1,6 @@
-using System;
+
 using UnityEngine;
-using UnityEngine.InputSystem;
+
 
 public class GameManager : MonoBehaviour
 {
@@ -14,9 +14,11 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         bool hasSaveData = GameManager.Instance != null && GameManager.Instance.playerData.unLockedLevel > 1;
+        Debug.Log($"Hay datos guardados? {hasSaveData}");
         if (continueBtn != null)
         {
-            continueBtn.SetActive(hasSaveData);
+            continueBtn.SetActive(hasSaveData);   
+            
         }
     }
 

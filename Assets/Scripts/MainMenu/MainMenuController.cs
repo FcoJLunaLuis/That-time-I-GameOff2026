@@ -1,20 +1,23 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+
 
 public class MainMenuController : MonoBehaviour
 {
 
     [Header("Paneles a ocultar en creditos")]
-    [SerializeField] private GameObject titlePanel;
     [SerializeField] private GameObject mainButtonsPanel;
     [SerializeField] private GameObject creditsPanel;
+    [Header("Titulo ES/EN")]
+    [SerializeField] private GameObject titleEN;
+    [SerializeField] private GameObject titleES;
+    [SerializeField] private LocalizationManager localizationManager;
+
     public void OnNewGameClicked()
     {
         Time.timeScale = 1f;
         GameManager.Instance.playerData = new GameData();
         SaveSystem.SaveData(GameManager.Instance.playerData);
+        MusicManager.Instance.ClearAllSavedPositions();
 
         SceneTransitionManager.Instance.LoadScene("Level_01");
 
@@ -44,16 +47,31 @@ public class MainMenuController : MonoBehaviour
 
     public void OnCreditsClicked()
     {
-        if(titlePanel == null || mainButtonsPanel == null || creditsPanel == null) return;
-        titlePanel.SetActive(false);
+        if(titleEN == null || mainButtonsPanel == null || creditsPanel == null || titleES == null) return;
+
+        if (localizationManager.GetCurrentLanguage() == "es")
+        {
+            titleES.SetActive(false);
+        }else if (localizationManager.GetCurrentLanguage() == "en")
+        {
+            titleEN.SetActive(false);
+        }
+
         mainButtonsPanel.SetActive(false);
         creditsPanel.SetActive(true);
     }
 
     public void OnReturnToTitleClicled()
     {
-        if(titlePanel == null || mainButtonsPanel == null || creditsPanel == null) return;
-        titlePanel.SetActive(true);
+        if(titleEN == null || mainButtonsPanel == null || creditsPanel == null || titleES == null) return;
+
+        if (localizationManager.GetCurrentLanguage() == "es")
+        {
+            titleES.SetActive(true);
+        }else if (localizationManager.GetCurrentLanguage() == "en")
+        {
+            titleEN.SetActive(true);
+        }
         mainButtonsPanel.SetActive(true);
         creditsPanel.SetActive(false);
     }
@@ -61,6 +79,20 @@ public class MainMenuController : MonoBehaviour
     public void onEsEnClicked()
     {
         LocalizationManager.Instance.ToggleLanguage();
+        if (titleEN == null || titleES == null) return;
+
+        string language = localizationManager.GetCurrentLanguage();
+
+        if (language == "es")
+        {
+            titleES.SetActive(true);
+            titleEN.SetActive(false);
+        }
+        else if(language == "en")
+        {
+            titleES.SetActive(false);
+            titleEN.SetActive(true);
+        }
     }
 
     public void OnExitCliked()

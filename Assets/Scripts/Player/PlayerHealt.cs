@@ -1,9 +1,6 @@
 using System;
 using System.Collections;
-using NUnit.Framework;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PlayerHealt : MonoBehaviour
@@ -21,6 +18,12 @@ public class PlayerHealt : MonoBehaviour
     [SerializeField] private Animator anim;
     [SerializeField] private float deathScreenDelay = 1f;
 
+    [Header("Referencias sfx")]
+    [SerializeField] private AudioClip takeDamage;
+    [SerializeField] private AudioClip playerDie;
+    [SerializeField] private float volumeDamage = 0.75f; 
+    [SerializeField] private float volumeDie = 0.75f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,14 +36,6 @@ public class PlayerHealt : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (Keyboard.current.mKey.wasPressedThisFrame)
-        {
-            Kill();
-        }
-    }
-
     // Update is called once per frame
     public void TakeDamage(int damageAmount)
     {
@@ -48,6 +43,7 @@ public class PlayerHealt : MonoBehaviour
 
         currentHealt = Mathf.Clamp(currentHealt - damageAmount, 0, maxHealth); //Evita que baje de 0
 
+        SFXManager.Instance.PlaySFX(takeDamage,volumeDamage);
         anim.SetTrigger("damage_take");
 
         UpdateHealthUI();
@@ -98,6 +94,8 @@ public class PlayerHealt : MonoBehaviour
         {
             rb.linearVelocity = Vector2.zero;
         }
+
+        SFXManager.Instance.PlaySFX(playerDie,volumeDie);
         
         anim.SetTrigger("die");
 

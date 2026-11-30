@@ -8,6 +8,7 @@ public class SceneTransitionManager : MonoBehaviour
 
     [Header("Fade UI")]
     [SerializeField] private CanvasGroup fadeCanvas;
+    [SerializeField] private Canvas canvas;
     [SerializeField] private float fadeDuration = 0.25f;
 
     private bool isTransitioning = false;
@@ -25,6 +26,7 @@ public class SceneTransitionManager : MonoBehaviour
         if (fadeCanvas != null)
         {
             fadeCanvas.alpha = 0f;
+            canvas.enabled = true;
             fadeCanvas.blocksRaycasts = false;
         }
     }
@@ -33,6 +35,7 @@ public class SceneTransitionManager : MonoBehaviour
     {
         if (!isTransitioning)
         {
+            canvas.enabled = true;
             StartCoroutine(TransitionRoutine(sceneName));
         }
     }
@@ -58,6 +61,7 @@ public class SceneTransitionManager : MonoBehaviour
             yield return StartCoroutine(Fade(1f,0f));
         }
 
+        fadeCanvas.blocksRaycasts = false;
         isTransitioning = false;
     }
 

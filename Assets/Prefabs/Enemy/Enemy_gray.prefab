@@ -319,6 +319,8 @@ MonoBehaviour:
   timeToDie: 1
   anim: {fileID: 141517937313829484}
   shieldAnim: {fileID: 141517937313829484}
+  clipDie: {fileID: 8300000, guid: 4ae12fdba3918d242ac25b5f0aefe919, type: 3}
+  dieVolume: 0.75
 --- !u!114 &2387024199174330441
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,6 +338,7 @@ MonoBehaviour:
   chaseSpeed: 3.5
   detectionRange: 6
   attackRange: 1.2
+  isStay: 0
   edgeCheck: {fileID: 5374793821422397872}
   wallCheck: {fileID: 7302199242327705933}
   checkDistance: 0.4
@@ -354,6 +357,8 @@ MonoBehaviour:
   telegraphColor: {r: 1, g: 1, b: 1, a: 1}
   anim: {fileID: 141517937313829484}
   shieldAnimator: {fileID: 141517937313829484}
+  clipAttack: {fileID: 8300000, guid: 50d273da7f58a5c48a431c64e72cde36, type: 3}
+  attackVolume: 0.75
 --- !u!95 &141517937313829484
 Animator:
   serializedVersion: 7

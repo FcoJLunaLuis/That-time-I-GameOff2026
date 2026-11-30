@@ -1,6 +1,5 @@
 
 using System.Collections;
-using NUnit.Framework;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -37,6 +36,10 @@ public class EnemyIA : MonoBehaviour
     [SerializeField] private Color telegraphColor = Color.white;
     [SerializeField] private Animator anim;
     [SerializeField] private Animator shieldAnimator;
+
+    [Header("SFX")]
+    [SerializeField] private AudioClip clipAttack;
+    [SerializeField] private float attackVolume = 0.75f;
 
     private Rigidbody2D rb;
     private Transform player;
@@ -190,6 +193,8 @@ public class EnemyIA : MonoBehaviour
         isAttacking = true;
         rb.linearVelocity = new Vector2(0f,rb.linearVelocity.y);
 
+        
+
         //1.- Fase de aviso (Telegrafia) Guardamos si color actual y lo hacemos brillar
         Color originalColor = bodySprite != null ? bodySprite.color : Color.white;
 
@@ -202,6 +207,7 @@ public class EnemyIA : MonoBehaviour
 
         //2.- Fase de impacto: Detectamos si el jugador sigue dentro del hitbox del golpe
         Collider2D hitPlayer = Physics2D.OverlapCircle(attackPoint.position, meleeRadius, playerLayer);
+        SFXManager.Instance.PlaySFX(clipAttack,attackVolume);
         if (hitPlayer != null)
         {
             PlayerHealt healt = hitPlayer.GetComponent<PlayerHealt>();

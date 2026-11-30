@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LevelGoal : MonoBehaviour
 {
@@ -18,8 +19,10 @@ public class LevelGoal : MonoBehaviour
         //Verificamos si el que choco con la meta es el jugador
         if (!levelCompleted && collision.CompareTag("Player"))
         {
+            Debug.Log("Nivel completo");
             levelCompleted = true;
             TriggerVictory();
+
             if (finalLevel)
             {
                 SaveSystem.DeleteSaveData();
@@ -29,9 +32,8 @@ public class LevelGoal : MonoBehaviour
 
     private void TriggerVictory()
     {
-
         //1. Mostramos la pantalla de victoria si esta asignada
-        if (victoryCanvas != null)
+        if (victoryCanvas != null && finalLevel)
         {
             victoryCanvas.SetActive(true);
         }
@@ -43,15 +45,20 @@ public class LevelGoal : MonoBehaviour
             GameManager.Instance.playerData.unLockedLevel++;
             GameManager.Instance.SaveGameData();
         }
-
         //3. Pausamos el timepo del juego para congelar al accion
-        Time.timeScale = 0f;
+        /* Time.timeScale = 0f; */
+
+        //TODO aqui debemos verificar si es finallevel o no, para activar el victorycanvas que en este caso es el canvas de la escena final
+        if (!finalLevel)
+        {
+            int currenctSceneIndex = SceneManager.GetActiveScene().buildIndex;
+            SceneTransitionManager.Instance.LoadScene(GetSceneNameForLevel(currenctSceneIndex));    
+        }
     }
 
-    private void OnDrawGizmos()
+    private string GetSceneNameForLevel(int levelNumber)
     {
-        Gizmos.color = Color.red;
-        Vector3 cubeSize = new Vector3(1f,2f,0f);
-        Gizmos.DrawWireCube(gameObject.transform.position,cubeSize);
+        return $"Level_0{levelNumber+1}";
     }
+
 }

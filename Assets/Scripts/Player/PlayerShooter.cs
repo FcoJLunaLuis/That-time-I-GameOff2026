@@ -1,4 +1,4 @@
-using System;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,7 +18,14 @@ public class PlayerShooter : MonoBehaviour
 
     [Header("Conexion con HUD")]
     [SerializeField] private GameObject projectileHUD;
-    [SerializeField] private ProjectileCDHUD cooldownHud;
+    [SerializeField] private ProjectileUI cooldownHud;
+    
+    [Header("SFX")]
+    [SerializeField] private AudioClip shootSound;
+    [SerializeField] private AudioClip clipSwap;
+    [SerializeField] private float swapVolumne = 0.75f;
+
+    [SerializeField] private float shootVolumne = 0.75f;
     
 
     private Proyectil currentSelectedPrefab;
@@ -95,11 +102,13 @@ public class PlayerShooter : MonoBehaviour
                 bool isHoldingAttack = Keyboard.current.jKey.isPressed;
                 if (isHoldingAttack)
                 {
+                    SFXManager.Instance.PlaySFX(clipSwap,swapVolumne);
                     //Si esta presionando J al hacer swap con el proyectil entonces cargara el arma con el proyectil
                     SwapPotitionsAndCharge();
                 }
                 else
                 {
+                    SFXManager.Instance.PlaySFX(clipSwap,swapVolumne);
                     //Si presiona el shift para intercambiar sin mantener presionado el ataque entonces el proyectil sigue vivo
                     SwapPotitionsAndRedirect();   
                 }
@@ -147,6 +156,8 @@ public class PlayerShooter : MonoBehaviour
         if (currentSelectedPrefab == null || puntoDisparo == null) return;
 
         Proyectil prefabToSwap = grayPrefab;
+
+        SFXManager.Instance.PlaySFX(shootSound,shootVolumne);
 
         //Determina la direccion sgun hacia donde mira el personaje
         Vector2 direction = lastAimDirection; // Calcula la direccion dependiendo del ultimo lado al que se apunto
